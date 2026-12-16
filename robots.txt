@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /includes/
+Disallow: /src/
+Disallow: /node_modules/
+
+Sitemap: https://dignitybrainhealth.com/sitemap.xml

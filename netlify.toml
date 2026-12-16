@@ -1,0 +1,55 @@
+# Netlify: PHP is used only at build time. build.php renders the pages to
+# static HTML in ./public, which Netlify serves from its CDN.
+
+[build]
+  command = "npm run build && php build.php"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+  PHP_VERSION  = "8.2"
+
+# ---------- Headers ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# HTML: always revalidate so content edits show immediately.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# CSS/JS: the HTML references them with ?v=<mtime>, so they can be cached for a long time.
+[[headers]]
+  for = "/dist/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# ---------- Redirects ----------
+# Keep old ".php" links working.
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301

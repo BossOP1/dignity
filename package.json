@@ -1,0 +1,16 @@
+{
+  "name": "dignity-brain-health-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dignity Brain Health website: PHP + Tailwind CSS",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/styles.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/styles.css --minify",
+    "serve": "php -S localhost:8000"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/montserrat": "^5.0.0",
+    "tailwindcss": "^3.4.0"
+  }
+}
