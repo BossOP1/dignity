@@ -183,31 +183,82 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
+    <!-- ============ SERVICES (interactive split showcase) ============ -->
     <section id="services" class="scroll-mt-32 bg-brand-50/60 py-14 lg:py-20" aria-labelledby="services-title">
         <div class="container-page">
-            <div class="mx-auto max-w-2xl text-center">
-                <p class="eyebrow">Our services</p>
-                <h2 id="services-title" class="section-title mt-4">Three ways <span class="font-light text-brand-800">we can help</span></h2>
-                <p class="mt-4 text-lg text-ink/75">In-person TMS in Brookline, and psychiatry and therapy online from home, all with the same expert team.</p>
+            <div class="mb-9 flex flex-wrap items-end justify-between gap-6 border-b border-mist pb-6">
+                <div>
+                    <p class="eyebrow">Our services</p>
+                    <h2 id="services-title" class="section-title mt-3 max-w-[20ch]">Three ways <span class="font-light text-brand-800">we can help</span></h2>
+                </div>
+                <p class="max-w-[36ch] text-[15px] leading-relaxed text-ink/75">In-person TMS in Brookline, and psychiatry and therapy online from home, all with the same expert team.</p>
             </div>
 
-            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                <?php $i = 0; foreach ($services as $key => $s): $featured = $key === 'tms'; ?>
-                <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-mist transition duration-300 hover:-translate-y-1 hover:shadow-soft">
-                    <div class="overflow-hidden"><img src="<?= e($s['image']) ?>" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"></div>
-                    <div class="flex flex-1 flex-col p-7">
-                        <p class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand-600"><?= icon($s['mode'] === 'In person' ? 'pin' : 'video', 'h-3.5 w-3.5') ?><?= e($s['mode']) ?> · <?= e($s['where']) ?></p>
-                        <h3 class="mt-2 font-display text-2xl font-semibold text-brand-950">
-                            <a href="<?= e($s['url']) ?>" class="after:absolute after:inset-0 focus:outline-none"><?= e($s['name']) ?></a>
-                        </h3>
-                        <p class="mt-3 flex-1 text-ink/75"><?= e($s['summary']) ?></p>
-                        <div class="relative z-10 mt-6 flex flex-wrap items-center gap-4">
-                            <a href="#get-started" data-service="<?= e($key) ?>" class="<?= $featured ? 'btn-cta' : 'btn-cta-soft' ?> px-5 py-3 text-sm"><?= e($s['cta']) ?></a>
+            <div class="flex flex-col gap-3 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:items-stretch lg:gap-8" data-service-showcase>
+                <div class="contents lg:flex lg:flex-col lg:gap-3">
+                    <?php $i = 0; foreach ($services as $key => $s): $active = $i === 0; ?>
+                    <button type="button"
+                            id="svc-tab-<?= $i ?>"
+                            class="svc-tab group flex w-full flex-1 cursor-pointer items-center gap-4 rounded-2xl border border-mist border-l-4 border-l-brand-100 bg-white/90 px-5 py-5 text-left transition-all duration-200 hover:border-brand-200 hover:bg-white hover:shadow-card sm:px-6"
+                            data-svc-tab="<?= $i ?>"
+                            data-active="<?= $active ? 'true' : 'false' ?>"
+                            aria-controls="svc-panel-<?= $i ?>"
+                            aria-expanded="<?= $active ? 'true' : 'false' ?>">
+                        <span class="svc-tab-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors duration-200"><?= service_icon($key, 'h-7 w-7') ?></span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block font-display text-lg font-semibold leading-snug text-brand-950 sm:text-[1.15rem]"><?= e($s['name']) ?></span>
+                            <span class="mt-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.11em] text-brand-700/80"><?= icon($s['mode'] === 'In person' ? 'pin' : 'video', 'h-3.5 w-3.5 shrink-0') ?><?= e($s['mode']) ?> · <?= e($s['where']) ?></span>
+                        </span>
+                        <span class="svc-tab-arrow shrink-0 text-brand-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-600"><?= icon('arrow', 'h-5 w-5') ?></span>
+                    </button>
+                    <?php $i++; endforeach; ?>
+                </div>
+
+                <div class="grid overflow-hidden rounded-[1.75rem] bg-brand-950 shadow-soft" data-svc-panelbox>
+                    <?php $i = 0; foreach ($services as $key => $s):
+                        $active = $i === 0;
+                        $imgLg = $s['image_lg'] ?? $s['image'];
+                        $availability = $key === 'tms' ? ['In person', 'Brookline, MA'] : array_merge([$s['mode']], $s['states']);
+                    ?>
+                    <article id="svc-panel-<?= $i ?>"
+                             class="svc-panel relative col-start-1 row-start-1 flex min-h-[430px] flex-col justify-end overflow-hidden lg:min-h-[490px]"
+                             data-svc-panel="<?= $i ?>"
+                             data-active="<?= $active ? 'true' : 'false' ?>"
+                             aria-labelledby="svc-tab-<?= $i ?>"
+                             aria-hidden="<?= $active ? 'false' : 'true' ?>">
+                        <img src="<?= e($imgLg) ?>"
+                             srcset="<?= e($s['image']) ?> 800w, <?= e($imgLg) ?> 1400w"
+                             sizes="(min-width: 1024px) 680px, 100vw"
+                             alt="<?= e($s['alt']) ?>"
+                             width="1400" height="1050"
+                             loading="lazy" decoding="async"
+                             class="absolute inset-0 h-full w-full object-cover">
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/35 to-brand-950/10 lg:bg-gradient-to-r lg:from-brand-950/75 lg:via-brand-950/30 lg:to-transparent" aria-hidden="true"></div>
+
+                        <div class="relative z-10 m-4 max-w-md rounded-2xl bg-brand-950/75 p-6 text-white ring-1 ring-white/15 backdrop-blur-md sm:m-7 sm:p-7">
+                            <div class="flex items-center gap-3">
+                                <span class="h-1 w-7 shrink-0 rounded-full bg-brand-300" aria-hidden="true"></span>
+                                <h3 class="font-display text-xl font-semibold leading-snug text-white sm:text-2xl"><?= e($s['name']) ?></h3>
+                            </div>
+                            <p class="mt-3 text-[15px] leading-relaxed text-white/85"><?= e($s['summary']) ?></p>
+
+                            <div class="mt-5 border-t border-white/20 pt-4">
+                                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-200">Care format &amp; availability</p>
+                                <div class="mt-2.5 flex flex-wrap gap-2">
+                                    <?php foreach ($availability as $pill): ?>
+                                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/15"><?= e($pill) ?></span>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex flex-wrap items-center gap-3">
+                                <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-5 py-3 text-sm"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
+                                <a href="<?= e($s['url']) ?>" class="btn-glass px-5 py-3 text-sm">Learn more</a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-                <?php $i++; endforeach; ?>
+                    </article>
+                    <?php $i++; endforeach; ?>
+                </div>
             </div>
         </div>
     </section>
@@ -240,59 +291,68 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <!-- ============ HOW TMS WORKS (+ published research) ============ -->
-    <section class="bg-brand-950 py-14 text-white lg:py-20" aria-labelledby="how-title">
+    <!-- ============ HOW TMS WORKS (light 4-step timeline + clinical research bar) ============ -->
+    <section class="bg-brand-50/60 py-14 lg:py-20" aria-labelledby="how-title">
         <div class="container-page">
-            <div class="grid gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-5">
-                    <p class="eyebrow !text-brand-300">How TMS works</p>
-                    <h2 id="how-title" class="mt-4 font-display text-3xl font-semibold leading-tight sm:text-[2.6rem]">Gentle, focused, <span class="font-light text-brand-100">and built around your day</span></h2>
-                    <p class="mt-6 text-lg leading-relaxed text-white/75">
+            <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div class="lg:col-span-7">
+                    <p class="eyebrow">How TMS works</p>
+                    <h2 id="how-title" class="section-title mt-4">Gentle, focused, <span class="font-light text-brand-800">and built around your day</span></h2>
+                    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">
                         TMS uses magnetic pulses to stimulate the areas of the brain that regulate mood. You stay awake and comfortable, and you can drive yourself home after each session.
                     </p>
-                    <img src="/assets/images/tms-treatment-chair.webp" alt="Magstim TMS system and treatment chair in a bright room at Dignity Brain Health" width="900" height="675" loading="lazy" decoding="async" class="reveal mt-10 aspect-[4/3] w-full rounded-[2rem] object-cover">
+                    <a href="/tms-therapy-brookline-ma/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Read the complete guide to TMS therapy <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
-                <ol class="self-center lg:col-span-6 lg:col-start-7">
+                <div class="reveal lg:col-span-5">
+                    <div class="overflow-hidden rounded-[1.75rem] bg-white p-2 shadow-soft ring-1 ring-mist">
+                        <img src="/assets/images/tms-treatment-chair.webp" alt="Magstim TMS system and treatment chair in a bright room at Dignity Brain Health" width="900" height="675" loading="lazy" decoding="async" class="aspect-[16/10] w-full rounded-[1.25rem] object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mt-12">
+                <div class="pointer-events-none absolute inset-x-12 top-11 hidden h-px bg-gradient-to-r from-brand-200 via-brand-300 to-brand-200 lg:block" aria-hidden="true"></div>
+                <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     <?php foreach ([
-                        ['Consultation', 'Meet with our clinical team to review your history and confirm TMS is a good fit.'],
-                        ['Insurance handled', 'We verify your benefits and manage prior authorization for you.'],
-                        ['Treatment sessions', 'About 36 sessions over roughly 7 weeks, 20–30 minutes each, five days a week.'],
-                        ['Ongoing support', 'We track your progress and plan follow-up care together.'],
-                    ] as $n => [$t, $d]): ?>
-                    <li class="reveal flex gap-6 border-b border-white/10 py-6 first:pt-0">
-                        <span class="w-8 shrink-0 pt-1 font-display text-sm font-medium text-brand-300"><?= sprintf('%02d', $n + 1) ?></span>
-                        <div>
-                            <h3 class="font-display text-xl font-semibold"><?= e($t) ?></h3>
-                            <p class="mt-1.5 max-w-md text-white/70"><?= e($d) ?></p>
+                        ['clipboard', 'Consultation',       'Meet with our clinical team to review your history and confirm TMS is a good fit.'],
+                        ['shield',    'Insurance handled',  'We verify your benefits and manage prior authorization for you.'],
+                        ['calendar',  'Treatment sessions', 'About 36 sessions over roughly 7 weeks, 20–30 minutes each, five days a week.'],
+                        ['heart',     'Ongoing support',    'We track your progress and plan follow-up care together.'],
+                    ] as $n => [$ic, $t, $d]): ?>
+                    <li class="reveal relative flex flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-mist transition duration-300 hover:-translate-y-0.5 hover:shadow-soft hover:ring-brand-200">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 font-display text-sm font-semibold text-white shadow-sm"><?= sprintf('%02d', $n + 1) ?></span>
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon($ic, 'h-5 w-5') ?></span>
                         </div>
+                        <h3 class="mt-5 font-display text-lg font-semibold text-brand-950"><?= e($t) ?></h3>
+                        <p class="mt-2 text-[15px] leading-relaxed text-ink/75"><?= e($d) ?></p>
                     </li>
                     <?php endforeach; ?>
-                    <li class="pt-6">
-                        <a href="/tms-therapy-brookline-ma/" class="inline-flex items-center gap-2 font-semibold text-brand-100 underline-offset-4 hover:underline">Read the complete guide to TMS therapy <?= icon('arrow', 'h-4 w-4') ?></a>
-                    </li>
                 </ol>
             </div>
 
             <!-- NOTE: figures from published literature; require final clinical sign-off before launch. -->
-            <div class="mt-14 border-t border-white/10 pt-10" aria-labelledby="evidence-title">
-                <h3 id="evidence-title" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">What published research shows</h3>
-                <dl class="mt-6 grid gap-8 sm:grid-cols-3">
+            <div class="mt-8 rounded-2xl bg-white p-6 shadow-card ring-1 ring-mist sm:p-8" aria-labelledby="evidence-title">
+                <div class="flex flex-col gap-2 border-b border-mist pb-5 lg:flex-row lg:items-center lg:justify-between">
+                    <h3 id="evidence-title" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">What published research shows</h3>
+                    <p class="text-xs text-ink/65">Published research, not clinic-specific outcomes. Individual results vary; TMS does not work for everyone.</p>
+                </div>
+                <dl class="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-mist">
                     <?php foreach ([
                         ['58–83%', 'of patients showed a clinical response to TMS', 'Sackeim et al., 2020'],
                         ['28–62%', 'reached remission of depression symptoms', 'Sackeim et al., 2020'],
                         ['62.5%',  'of responders maintained their response at 12 months', 'Dunner et al., 2014'],
                     ] as [$stat, $label, $cite]): ?>
-                    <div>
+                    <div class="sm:px-6 sm:first:pl-0 sm:last:pr-0">
                         <dt class="sr-only"><?= e($label) ?></dt>
                         <dd>
-                            <span class="block font-display text-4xl font-light tracking-tight text-white lg:text-5xl"><?= e($stat) ?></span>
-                            <span class="mt-2 block leading-snug text-white/75"><?= e($label) ?></span>
-                            <span class="mt-2 block text-xs text-white/55"><?= e($cite) ?></span>
+                            <span class="block font-display text-3xl font-semibold tracking-tight text-brand-900 lg:text-4xl"><?= e($stat) ?></span>
+                            <span class="mt-1.5 block text-[15px] leading-snug text-ink/80"><?= e($label) ?></span>
+                            <span class="mt-1.5 block text-xs font-medium text-ink/55"><?= e($cite) ?></span>
                         </dd>
                     </div>
                     <?php endforeach; ?>
                 </dl>
-                <p class="mt-8 text-xs text-white/55">Published research, not clinic-specific outcomes. Individual results vary; TMS does not work for everyone.</p>
             </div>
         </div>
     </section>
@@ -413,55 +473,118 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <!-- ============ LOCATION (office gallery) ============ -->
-    <section class="pb-14 lg:pb-20" aria-labelledby="location-title">
-        <div class="container-page">
-            <div class="grid gap-6 rounded-[2.5rem] bg-brand-950 p-4 text-white sm:p-6 lg:grid-cols-12 lg:gap-8 lg:p-8">
-                <div class="flex flex-col justify-between gap-8 p-3 sm:p-4 lg:col-span-5 lg:py-6">
-                    <div>
-                        <p class="eyebrow !text-brand-100">Visit our office</p>
-                        <h2 id="location-title" class="mt-4 font-display text-3xl font-semibold leading-tight sm:text-[2.5rem]">TMS therapy in Brookline, <span class="font-light text-brand-100">near Boston</span></h2>
-                        <p class="mt-4 max-w-md leading-relaxed text-white/75">A calm, light-filled space at 1101 Beacon Street, with a private TMS suite and a quiet waiting room.</p>
+    <!-- ============ LOCATION (light editorial split + interactive office photo switcher) ============ -->
+    <?php
+    $officePhotos = [
+        [
+            'title'   => 'TMS suite',
+            'caption' => 'Private TMS treatment suite at our Brookline office',
+            'src'     => '/assets/images/tms-suite-brookline-1400.webp',
+            'srcset'  => '/assets/images/tms-suite-brookline-800.webp 800w, /assets/images/tms-suite-brookline-1400.webp 1400w',
+            'w'       => 1400,
+            'h'       => 1050,
+            'alt'     => 'Private TMS treatment suite at Dignity Brain Health in Brookline, MA',
+        ],
+        [
+            'title'   => 'Waiting room',
+            'caption' => 'Calm, sunlit waiting area before your session',
+            'src'     => '/assets/images/waiting-room-brookline.webp',
+            'srcset'  => '',
+            'w'       => 900,
+            'h'       => 675,
+            'alt'     => 'Bright waiting room at Dignity Brain Health',
+        ],
+        [
+            'title'   => 'Office view',
+            'caption' => 'View over Brookline rooftops and trees from our suite',
+            'src'     => '/assets/images/brookline-office-window-view-1000.webp',
+            'srcset'  => '/assets/images/brookline-office-window-view-1000.webp 1000w, /assets/images/brookline-office-window-view.webp 1800w',
+            'w'       => 1000,
+            'h'       => 562,
+            'alt'     => 'Sunny view over Brookline rooftops and trees from a window at the Dignity Brain Health office',
+        ],
+        [
+            'title'   => '1101 Beacon St',
+            'caption' => 'Our office building at 1101 Beacon Street, Suite 8W',
+            'src'     => '/assets/images/1101-beacon-street-brookline.webp',
+            'srcset'  => '',
+            'w'       => 700,
+            'h'       => 875,
+            'alt'     => 'Exterior of 1101 Beacon Street in Brookline, MA, home to Dignity Brain Health',
+        ],
+    ];
+    ?>
+    <section class="bg-brand-50/60 py-14 lg:py-20" aria-labelledby="location-title">
+        <div class="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-5">
+                <p class="eyebrow">Visit our office</p>
+                <h2 id="location-title" class="section-title mt-4">TMS therapy in Brookline, <span class="font-light text-brand-800">near Boston</span></h2>
+                <p class="mt-4 leading-relaxed text-ink/75">A calm, light-filled space at 1101 Beacon Street, with a private TMS suite and a quiet waiting room.</p>
+
+                <dl class="mt-7 divide-y divide-mist rounded-2xl bg-white shadow-card ring-1 ring-mist">
+                    <div class="flex items-start gap-4 p-4">
+                        <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon('pin', 'h-5 w-5') ?><span class="sr-only">Address</span></dt>
+                        <dd class="text-[15px] leading-snug text-ink/90"><?= e($a['street']) ?><br><?= e($a['city']) ?>, <?= e($a['region']) ?> <?= e($a['zip']) ?></dd>
                     </div>
+                    <div class="flex items-center gap-4 p-4">
+                        <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon('clock', 'h-5 w-5') ?><span class="sr-only">Hours</span></dt>
+                        <dd class="text-[15px] text-ink/90"><?= e($site['hours']) ?></dd>
+                    </div>
+                    <div class="flex items-center gap-4 p-4">
+                        <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon('phone', 'h-5 w-5') ?><span class="sr-only">Phone</span></dt>
+                        <dd class="text-[15px]"><a href="tel:<?= e($site['phone_e164']) ?>" class="font-semibold text-brand-950 hover:text-brand-700"><?= e($site['phone']) ?></a></dd>
+                    </div>
+                </dl>
 
-                    <dl class="divide-y divide-white/10 rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
-                        <div class="flex gap-4 p-4">
-                            <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-100"><?= icon('pin', 'h-5 w-5') ?><span class="sr-only">Address</span></dt>
-                            <dd class="text-[15px] leading-snug text-white/90"><?= e($a['street']) ?><br><?= e($a['city']) ?>, <?= e($a['region']) ?> <?= e($a['zip']) ?></dd>
-                        </div>
-                        <div class="flex gap-4 p-4">
-                            <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-100"><?= icon('clock', 'h-5 w-5') ?><span class="sr-only">Hours</span></dt>
-                            <dd class="self-center text-[15px] text-white/90"><?= e($site['hours']) ?></dd>
-                        </div>
-                        <div class="flex gap-4 p-4">
-                            <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-100"><?= icon('phone', 'h-5 w-5') ?><span class="sr-only">Phone</span></dt>
-                            <dd class="self-center text-[15px]"><a href="tel:<?= e($site['phone_e164']) ?>" class="font-semibold text-white hover:text-brand-100"><?= e($site['phone']) ?></a></dd>
-                        </div>
-                    </dl>
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+                    <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-cta px-6 py-3.5 text-[15px]">Get directions <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="#get-started" data-service="tms" class="btn-secondary px-6 py-3.5 text-[15px]">Book a visit</a>
+                </div>
+            </div>
 
-                    <div class="flex flex-col gap-3 sm:flex-row">
-                        <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-cta px-6 py-3.5 text-[15px]">Get directions <?= icon('arrow', 'h-4 w-4') ?></a>
-                        <a href="#get-started" data-service="tms" class="btn-glass px-6 py-3.5 text-[15px]">Book a visit</a>
+            <div class="lg:col-span-7" data-office-gallery>
+                <div class="overflow-hidden rounded-[1.75rem] bg-white p-2 shadow-soft ring-1 ring-mist">
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-brand-50">
+                        <?php foreach ($officePhotos as $idx => $photo): ?>
+                        <img src="<?= e($photo['src']) ?>"
+                             <?= $photo['srcset'] !== '' ? 'srcset="' . e($photo['srcset']) . '" sizes="(min-width: 1024px) 680px, 100vw"' : '' ?>
+                             alt="<?= e($photo['alt']) ?>"
+                             width="<?= $photo['w'] ?>" height="<?= $photo['h'] ?>"
+                             loading="lazy" decoding="async"
+                             class="office-slide absolute inset-0 h-full w-full object-cover object-center"
+                             data-office-slide="<?= $idx ?>"
+                             data-active="<?= $idx === 0 ? 'true' : 'false' ?>"
+                             data-title="<?= e($photo['title']) ?>"
+                             data-caption="<?= e($photo['caption']) ?>"
+                             aria-hidden="<?= $idx === 0 ? 'false' : 'true' ?>">
+                        <?php endforeach; ?>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
-                    <figure class="group relative col-span-2 overflow-hidden rounded-[1.75rem]">
-                        <img src="/assets/images/brookline-office-window-view-1000.webp"
-                             srcset="/assets/images/brookline-office-window-view-1000.webp 1000w, /assets/images/brookline-office-window-view.webp 1800w"
-                             sizes="(min-width: 1024px) 680px, 100vw" width="1800" height="1012" loading="lazy" decoding="async"
-                             alt="Sunny view over Brookline rooftops and trees from a window at the Dignity Brain Health office"
-                             class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-[1.03]">
-                        <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-brand-950 shadow-sm backdrop-blur">The view from our office</figcaption>
-                    </figure>
-                    <figure class="group relative overflow-hidden rounded-[1.5rem]">
-                        <img src="/assets/images/waiting-room-brookline.webp" alt="Bright waiting room at Dignity Brain Health" width="900" height="675" loading="lazy" decoding="async" class="aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                        <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-brand-950 backdrop-blur">Waiting room</figcaption>
-                    </figure>
-                    <figure class="group relative overflow-hidden rounded-[1.5rem]">
-                        <img src="/assets/images/tms-suite-brookline-800.webp" alt="Private TMS treatment suite at Dignity Brain Health" width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-105">
-                        <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-brand-950 backdrop-blur">TMS suite</figcaption>
-                    </figure>
+                <div class="mt-4 flex items-center justify-between gap-4 px-1">
+                    <div class="min-w-0">
+                        <p class="font-display text-base font-semibold text-brand-950" data-office-title><?= e($officePhotos[0]['title']) ?></p>
+                        <p class="truncate text-sm text-ink/70" data-office-caption><?= e($officePhotos[0]['caption']) ?></p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-2">
+                        <button type="button" data-office-prev class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-white text-brand-800 shadow-sm transition hover:border-brand-500 hover:bg-brand-50" aria-label="Previous office photo"><?= icon('arrow', 'h-4 w-4 rotate-180') ?></button>
+                        <button type="button" data-office-next class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-white text-brand-800 shadow-sm transition hover:border-brand-500 hover:bg-brand-50" aria-label="Next office photo"><?= icon('arrow', 'h-4 w-4') ?></button>
+                    </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-4 gap-2.5 sm:gap-3" role="group" aria-label="Office photos">
+                    <?php foreach ($officePhotos as $idx => $photo): ?>
+                    <button type="button"
+                            class="office-thumb group text-left focus:outline-none"
+                            data-office-thumb="<?= $idx ?>"
+                            data-active="<?= $idx === 0 ? 'true' : 'false' ?>"
+                            aria-pressed="<?= $idx === 0 ? 'true' : 'false' ?>">
+                        <span class="office-thumb-frame block aspect-[4/3] overflow-hidden rounded-xl bg-white opacity-75 ring-1 ring-mist transition duration-200 group-hover:opacity-100">
+                            <img src="<?= e($photo['src']) ?>" alt="" width="<?= $photo['w'] ?>" height="<?= $photo['h'] ?>" loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
+                        </span>
+                        <span class="office-thumb-label mt-1.5 block truncate text-xs font-medium text-ink/70 transition-colors group-hover:text-brand-950"><?= e($photo['title']) ?></span>
+                    </button>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
