@@ -32,6 +32,71 @@
     });
   }
 
+  // Cookie consent. Choice is kept in localStorage ("dbh-consent").
+  // Tags that need consent go in as <script type="text/plain" data-consent="analytics|marketing">;
+  // they run only after the visitor agrees. Google Consent Mode is updated too.
+  (function () {
+    var KEY = 'dbh-consent', VERSION = 1;
+    var box = document.getElementById('cookie-consent');
+    if (!box) return;
+    var prefs = document.getElementById('cookie-prefs');
+    var btn = function (a) { return box.querySelector('[data-consent-action="' + a + '"]'); };
+    var toggles = Array.prototype.slice.call(box.querySelectorAll('[data-consent-toggle]'));
+
+    function read() {
+      try { var c = JSON.parse(localStorage.getItem(KEY)); return c && c.v === VERSION ? c : null; } catch (e) { return null; }
+    }
+    function apply(c) {
+      var a = c.analytics ? 'granted' : 'denied', m = c.marketing ? 'granted' : 'denied';
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+      }
+      document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(function (old) {
+        if (!c[old.dataset.consent]) return;
+        var s = document.createElement('script');
+        Array.prototype.forEach.call(old.attributes, function (at) {
+          if (at.name !== 'type' && at.name !== 'data-consent') s.setAttribute(at.name, at.value);
+        });
+        s.text = old.text;
+        old.replaceWith(s);
+      });
+      document.dispatchEvent(new CustomEvent('dbh:consent', { detail: c }));
+    }
+    function save(analytics, marketing) {
+      var c = { v: VERSION, analytics: !!analytics, marketing: !!marketing, date: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+      apply(c);
+      close();
+    }
+    function showPrefs(on) {
+      prefs.classList.toggle('hidden', !on);
+      btn('save').classList.toggle('hidden', !on);
+      btn('customize').classList.toggle('hidden', on);
+      btn('customize').setAttribute('aria-expanded', String(on));
+    }
+    function open(withPrefs) {
+      var c = read() || {};
+      toggles.forEach(function (t) { t.checked = !!c[t.dataset.consentToggle]; });
+      showPrefs(!!withPrefs);
+      box.classList.remove('hidden');
+      if (withPrefs) (toggles[0] || btn('save')).focus();
+    }
+    function close() { box.classList.add('hidden'); }
+    function val(k) { var t = box.querySelector('[data-consent-toggle="' + k + '"]'); return t && t.checked; }
+
+    btn('accept').addEventListener('click', function () { save(true, true); });
+    btn('reject').addEventListener('click', function () { save(false, false); });
+    btn('customize').addEventListener('click', function () { showPrefs(true); (toggles[0] || btn('save')).focus(); });
+    btn('save').addEventListener('click', function () { save(val('analytics'), val('marketing')); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); open(true); }
+    });
+
+    var saved = read();
+    if (saved) apply(saved); else open(false);
+    window.dbhConsent = { get: read, open: function () { open(true); } };
+  })();
+
   // Service tabs in the "Get started" section
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.service-tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.service-panel'));

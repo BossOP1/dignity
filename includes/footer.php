@@ -99,11 +99,47 @@ $footerHead = 'text-[15px] font-semibold text-white';
                 <li><a href="/hipaa-policy/" class="transition hover:text-white">HIPAA policy</a></li>
                 <li><a href="/terms-of-service/" class="transition hover:text-white">Terms of service</a></li>
                 <li><a href="/acceptable-use-policy/" class="transition hover:text-white">Acceptable use</a></li>
+                <li><button type="button" data-cookie-settings class="transition hover:text-white">Cookie settings</button></li>
             </ul>
         </div>
         <p class="container-page pb-6 text-[11px] text-white/60">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Sunset,_Boston_(7271272646).jpg" class="underline underline-offset-2 hover:text-white" target="_blank" rel="noopener">“Sunset, Boston”</a> by Sayamindu Dasgupta, cropped &amp; tinted, <a href="https://creativecommons.org/licenses/by-sa/2.0/" class="underline underline-offset-2 hover:text-white" target="_blank" rel="noopener">CC BY-SA 2.0</a>.</p>
     </div>
 </footer>
+
+<!-- Cookie consent -->
+<div id="cookie-consent" class="fixed inset-x-3 bottom-3 z-[60] hidden sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[26rem]" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <div class="max-h-[85vh] overflow-y-auto rounded-3xl bg-white p-5 shadow-soft ring-1 ring-mist sm:p-6">
+        <div class="flex items-start gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600"><?= icon('shield', 'h-5 w-5') ?></span>
+            <div>
+                <p id="cookie-title" class="font-display text-base font-semibold text-brand-950">Your privacy, your choice</p>
+                <p id="cookie-desc" class="mt-1 text-sm leading-relaxed text-ink/75">We use essential cookies to make this site work. With your permission, we'd also use analytics and marketing cookies to understand how the site is used and improve it. <a href="/privacy-policies/#cookies-tracking-technologies" class="font-medium text-brand-800 underline underline-offset-2">Privacy policy</a></p>
+            </div>
+        </div>
+
+        <div id="cookie-prefs" class="mt-5 hidden space-y-3">
+            <label class="flex items-center justify-between gap-4 rounded-2xl bg-brand-50/70 p-4">
+                <span><span class="block text-sm font-semibold text-brand-950">Essential</span><span class="mt-0.5 block text-xs text-ink/65">Needed for the site and forms to work. Always on.</span></span>
+                <input type="checkbox" role="switch" checked disabled class="peer relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-mist transition before:absolute before:left-0.5 before:top-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition checked:bg-brand-600 checked:before:translate-x-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60">
+            </label>
+            <label class="flex items-center justify-between gap-4 rounded-2xl bg-brand-50/70 p-4">
+                <span><span class="block text-sm font-semibold text-brand-950">Analytics</span><span class="mt-0.5 block text-xs text-ink/65">Anonymous statistics on how visitors use the site.</span></span>
+                <input type="checkbox" role="switch" data-consent-toggle="analytics" class="peer relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-mist transition before:absolute before:left-0.5 before:top-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition checked:bg-brand-600 checked:before:translate-x-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60">
+            </label>
+            <label class="flex items-center justify-between gap-4 rounded-2xl bg-brand-50/70 p-4">
+                <span><span class="block text-sm font-semibold text-brand-950">Marketing</span><span class="mt-0.5 block text-xs text-ink/65">Measures our ads and shows more relevant ones.</span></span>
+                <input type="checkbox" role="switch" data-consent-toggle="marketing" class="peer relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-mist transition before:absolute before:left-0.5 before:top-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition checked:bg-brand-600 checked:before:translate-x-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60">
+            </label>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2">
+            <button type="button" data-consent-action="reject" class="btn-secondary px-4 py-2.5 text-sm">Reject all</button>
+            <button type="button" data-consent-action="accept" class="btn-cta px-4 py-2.5 text-sm">Accept all</button>
+        </div>
+        <button type="button" data-consent-action="customize" class="mt-3 w-full text-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline" aria-controls="cookie-prefs" aria-expanded="false">Customize</button>
+        <button type="button" data-consent-action="save" class="btn-cta mt-3 hidden w-full px-4 py-2.5 text-sm">Save my choices</button>
+    </div>
+</div>
 
 <script>window.DBH_HUBSPOT = <?= json_encode($hubspot, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 <script src="/assets/js/main.js?v=<?= e((string) (@filemtime(__DIR__ . '/../assets/js/main.js') ?: 1)) ?>" defer></script>

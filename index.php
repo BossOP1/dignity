@@ -85,8 +85,8 @@ $schema = [
 ];
 
 $page = [
-    'title'       => 'TMS & Psychiatry in Brookline, MA | Dignity Brain Health',
-    'description' => 'FDA-cleared TMS therapy for depression in Brookline near Boston, plus telehealth psychiatry & therapy. Harvard-trained team. Most insurance accepted.',
+    'title'       => 'Psychiatrist, TMS & Therapy in Brookline, MA | Dignity Brain Health',
+    'description' => 'Expert psychiatric care in Brookline, MA and online: FDA-cleared TMS therapy, medication management and therapy by telehealth. Harvard-trained team. Most insurance accepted.',
     'path'        => '/',
     'og_image'    => '/assets/images/og-tms-therapy-brookline.jpg',
     'schema'      => $schema,
@@ -125,17 +125,17 @@ require __DIR__ . '/includes/header.php';
         <div class="container-page flex min-h-[100svh] flex-col justify-end pb-28 pt-36 md:min-h-[720px] md:justify-center md:pb-36 md:pt-40 lg:min-h-[780px]">
             <div class="max-w-3xl text-white [text-shadow:0_1px_2px_rgba(26,0,102,.35),0_2px_28px_rgba(26,0,102,.55)]">
                 <h1 id="hero-title" class="font-display text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-                    <span class="block font-semibold">TMS therapy for depression</span>
-                    <span class="mt-2 block font-light text-brand-100">in Brookline &amp; Greater Boston</span>
+                    <span class="block font-semibold">Expert psychiatric care</span>
+                    <span class="mt-2 block font-light text-brand-100">in Brookline &amp; online</span>
                 </h1>
                 <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85 lg:text-xl">
-                    When antidepressants haven’t been enough, there is still a path forward. An FDA-cleared, non-drug treatment, covered by most insurance plans, including Medicare.
+                    TMS therapy at our Brookline office, plus medication management and therapy by secure video. A Harvard-trained team that treats you with dignity, and most insurance accepted.
                 </p>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a href="#get-started" data-service="tms" class="btn-cta px-7 py-4 text-base">
-                        Check if TMS is right for me <?= icon('arrow', 'h-5 w-5') ?>
+                    <a href="#get-started" class="btn-cta px-7 py-4 text-base">
+                        Find the right care for me <?= icon('arrow', 'h-5 w-5') ?>
                     </a>
-                    <a href="#services" class="btn-glass px-7 py-4 text-base">Explore all services</a>
+                    <a href="#services" class="btn-glass px-7 py-4 text-base">Explore our services</a>
                 </div>
             </div>
         </div>

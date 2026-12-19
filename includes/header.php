@@ -69,6 +69,8 @@ $nav = [
     <?php endforeach; ?>
     <link rel="stylesheet" href="/dist/styles.css?v=<?= e((string) $cssVer) ?>">
     <script>document.documentElement.classList.replace('no-js','js');</script>
+    <!-- Consent defaults: tracking stays off until the visitor agrees (Google Consent Mode v2). -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('dbh-consent'));}catch(e){}var a=c&&c.analytics?'granted':'denied',m=c&&c.marketing?'granted':'denied';gtag('consent','default',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();</script>
 
     <?php if (!empty($page['schema'])): ?>
     <script type="application/ld+json"><?= json_encode($page['schema'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
