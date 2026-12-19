@@ -195,59 +195,29 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Services showcase (split tabs + photo panel on desktop, inline order on <1024px)
-  var showcase = document.querySelector('[data-service-showcase]');
-  if (showcase) {
-    var svcTabs = Array.prototype.slice.call(showcase.querySelectorAll('[data-svc-tab]'));
-    var svcPanels = Array.prototype.slice.call(showcase.querySelectorAll('[data-svc-panel]'));
-    var svcBox = showcase.querySelector('[data-svc-panelbox]');
-    var narrowMq = window.matchMedia('(max-width: 1023px)');
-    var hoverMq = window.matchMedia('(hover: hover) and (min-width: 1024px)');
-    var activeIdx = '0';
-
-    function placePanels() {
-      if (!svcBox) return;
-      svcTabs.forEach(function (tab) {
-        if (narrowMq.matches) tab.style.order = String(parseInt(tab.dataset.svcTab, 10) * 2);
-        else tab.style.removeProperty('order');
+  // Services tabs (one detail card at a time)
+  var svc = document.querySelector('[data-svc]');
+  if (svc) {
+    var svcTabs = Array.prototype.slice.call(svc.querySelectorAll('[data-svc-tab]'));
+    var svcPanels = Array.prototype.slice.call(svc.querySelectorAll('[data-svc-panel]'));
+    function showSvc(key, focus) {
+      svcTabs.forEach(function (t) {
+        var on = t.dataset.svcTab === key;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
       });
-      if (narrowMq.matches) svcBox.style.order = String(parseInt(activeIdx, 10) * 2 + 1);
-      else svcBox.style.removeProperty('order');
+      svcPanels.forEach(function (p) { p.classList.toggle('js-hidden', p.dataset.svcPanel !== key); });
     }
-
-    function showService(idx, focusTab) {
-      activeIdx = String(idx);
-      svcTabs.forEach(function (tab) {
-        var on = tab.dataset.svcTab === activeIdx;
-        tab.setAttribute('data-active', String(on));
-        tab.setAttribute('aria-expanded', String(on));
-        if (on && focusTab) tab.focus();
-      });
-      svcPanels.forEach(function (panel) {
-        var on = panel.dataset.svcPanel === activeIdx;
-        panel.setAttribute('data-active', String(on));
-        panel.setAttribute('aria-hidden', String(!on));
-      });
-      placePanels();
-    }
-
-    svcTabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { showService(tab.dataset.svcTab); });
-      tab.addEventListener('focus', function () { showService(tab.dataset.svcTab); });
-      tab.addEventListener('mouseenter', function () {
-        if (hoverMq.matches) showService(tab.dataset.svcTab);
-      });
-      tab.addEventListener('keydown', function (e) {
-        var dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+    svcTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showSvc(t.dataset.svcTab); });
+      t.addEventListener('keydown', function (e) {
+        var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!dir) return;
         e.preventDefault();
-        var nextTab = svcTabs[(i + dir + svcTabs.length) % svcTabs.length];
-        showService(nextTab.dataset.svcTab, true);
+        showSvc(svcTabs[(i + dir + svcTabs.length) % svcTabs.length].dataset.svcTab, true);
       });
     });
-
-    if (narrowMq.addEventListener) narrowMq.addEventListener('change', placePanels);
-    placePanels();
   }
 
   // Visit our office interactive photo switcher

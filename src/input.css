@@ -40,6 +40,25 @@
     -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 75%);
             mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 75%);
   }
+  /* Legal pages: long-form policy text */
+  .legal-prose { @apply text-[17px] leading-relaxed text-ink/80; }
+  .legal-prose > :first-child { @apply mt-0; }
+  .legal-prose h2 { @apply mt-12 scroll-mt-36 border-t border-mist pt-10 font-display text-2xl font-semibold tracking-tight text-brand-950; }
+  .legal-prose > h2:first-child { @apply border-t-0 pt-0; }
+  .legal-prose h3 { @apply mt-8 font-display text-lg font-semibold text-brand-900; }
+  .legal-prose p { @apply mt-4; }
+  .legal-prose ul, .legal-prose ol { @apply mt-4 space-y-2 pl-6; }
+  .legal-prose ul { @apply list-disc marker:text-brand-500; }
+  .legal-prose ol { @apply list-decimal marker:text-brand-600; }
+  .legal-prose li { @apply pl-1; }
+  .legal-prose a { @apply font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-800; }
+  .legal-prose strong { @apply font-semibold text-brand-950; }
+  .legal-prose em { @apply font-semibold not-italic text-brand-900; }
+  .legal-lead { @apply font-display text-xl font-semibold text-brand-900; }
+  .legal-callout { @apply mb-4 rounded-2xl bg-brand-50 p-6 ring-1 ring-brand-100; }
+  .legal-callout p { @apply mt-2 text-base; }
+  .legal-callout .legal-callout-title { @apply mt-0 text-sm font-semibold text-brand-800; }
+
   .section-title { @apply font-display text-3xl font-semibold leading-tight tracking-tight text-brand-950 sm:text-4xl; }
 
   /* Vibrant primary call to action */
@@ -57,23 +76,6 @@
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-100 bg-white font-semibold text-brand-900
            transition duration-200 hover:border-brand-500 hover:bg-brand-50;
-  }
-
-  /* Interactive Services showcase (Conditions-We-Treat split pattern) */
-  .svc-tab[data-active="true"] {
-    @apply border-brand-200 border-l-brand-600 bg-white shadow-soft;
-  }
-  .svc-tab[data-active="true"] .svc-tab-icon {
-    @apply bg-brand-600 text-white;
-  }
-  .svc-tab[data-active="true"] .svc-tab-arrow {
-    @apply translate-x-1 text-brand-600;
-  }
-  .svc-panel {
-    @apply pointer-events-none opacity-0 transition-opacity duration-300;
-  }
-  .svc-panel[data-active="true"] {
-    @apply pointer-events-auto z-10 opacity-100;
   }
 
   /* Interactive Office gallery */

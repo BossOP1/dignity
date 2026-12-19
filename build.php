@@ -24,7 +24,11 @@ $out  = $root . '/public';
 
 // Source PHP file => static output path (pretty URLs: /tms-therapy/ -> tms-therapy/index.html).
 $pages = [
-    'index.php' => 'index.html',
+    'index.php'                       => 'index.html',
+    'privacy-policies/index.php'      => 'privacy-policies/index.html',
+    'hipaa-policy/index.php'          => 'hipaa-policy/index.html',
+    'terms-of-service/index.php'      => 'terms-of-service/index.html',
+    'acceptable-use-policy/index.php' => 'acceptable-use-policy/index.html',
 ];
 
 // Files and folders copied as they are.

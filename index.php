@@ -183,88 +183,71 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <!-- ============ SERVICES (interactive split showcase) ============ -->
+    <!-- ============ SERVICES (tabs + single detail card) ============ -->
     <section id="services" class="scroll-mt-32 bg-brand-50/60 py-14 lg:py-20" aria-labelledby="services-title">
         <div class="container-page">
-            <div class="mb-9 flex flex-wrap items-end justify-between gap-6 border-b border-mist pb-6">
-                <div>
-                    <p class="eyebrow">Our services</p>
-                    <h2 id="services-title" class="section-title mt-3 max-w-[20ch]">Three ways <span class="font-light text-brand-800">we can help</span></h2>
-                </div>
-                <p class="max-w-[36ch] text-[15px] leading-relaxed text-ink/75">In-person TMS in Brookline, and psychiatry and therapy online from home, all with the same expert team.</p>
+            <div class="mx-auto max-w-2xl text-center">
+                <p class="eyebrow">Our services</p>
+                <h2 id="services-title" class="section-title mt-4">Three ways <span class="font-light text-brand-800">we can help</span></h2>
+                <p class="mt-4 text-lg text-ink/75">In-person TMS in Brookline, and psychiatry and therapy online from home, all with the same expert team.</p>
             </div>
 
-            <div class="flex flex-col gap-3 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:items-stretch lg:gap-8" data-service-showcase>
-                <div class="contents lg:flex lg:flex-col lg:gap-3">
-                    <?php $i = 0; foreach ($services as $key => $s): $active = $i === 0; ?>
-                    <button type="button"
-                            id="svc-tab-<?= $i ?>"
-                            class="svc-tab group flex w-full flex-1 cursor-pointer items-center gap-4 rounded-2xl border border-mist border-l-4 border-l-brand-100 bg-white/90 px-5 py-5 text-left transition-all duration-200 hover:border-brand-200 hover:bg-white hover:shadow-card sm:px-6"
-                            data-svc-tab="<?= $i ?>"
-                            data-active="<?= $active ? 'true' : 'false' ?>"
-                            aria-controls="svc-panel-<?= $i ?>"
-                            aria-expanded="<?= $active ? 'true' : 'false' ?>">
-                        <span class="svc-tab-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors duration-200"><?= service_icon($key, 'h-7 w-7') ?></span>
-                        <span class="min-w-0 flex-1">
-                            <span class="block font-display text-lg font-semibold leading-snug text-brand-950 sm:text-[1.15rem]"><?= e($s['name']) ?></span>
-                            <span class="mt-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.11em] text-brand-700/80"><?= icon($s['mode'] === 'In person' ? 'pin' : 'video', 'h-3.5 w-3.5 shrink-0') ?><?= e($s['mode']) ?> · <?= e($s['where']) ?></span>
-                        </span>
-                        <span class="svc-tab-arrow shrink-0 text-brand-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-600"><?= icon('arrow', 'h-5 w-5') ?></span>
+            <div class="mt-10" data-svc>
+                <div class="mx-auto grid max-w-2xl grid-cols-3 gap-1 rounded-full bg-white p-1.5 shadow-card ring-1 ring-mist" role="tablist" aria-label="Our services">
+                    <?php $i = 0; foreach ($services as $key => $s): ?>
+                    <button type="button" role="tab" id="svc-tab-<?= e($key) ?>" aria-controls="svc-panel-<?= e($key) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" tabindex="<?= $i === 0 ? '0' : '-1' ?>" data-svc-tab="<?= e($key) ?>"
+                            class="flex items-center justify-center gap-2 rounded-full px-2 py-2.5 text-[13px] font-semibold leading-tight text-ink/75 transition hover:text-brand-800 aria-selected:bg-brand-600 aria-selected:text-white aria-selected:shadow-cta sm:px-4 sm:text-sm">
+                        <?= service_icon($key, 'hidden h-5 w-5 shrink-0 sm:block') ?><?= e($s['short']) ?>
                     </button>
                     <?php $i++; endforeach; ?>
                 </div>
 
-                <div class="grid overflow-hidden rounded-[1.75rem] bg-brand-950 shadow-soft" data-svc-panelbox>
-                    <?php $i = 0; foreach ($services as $key => $s):
-                        $active = $i === 0;
-                        $imgLg = $s['image_lg'] ?? $s['image'];
-                        $availability = $key === 'tms' ? ['In person', 'Brookline, MA'] : array_merge([$s['mode']], $s['states']);
-                    ?>
-                    <article id="svc-panel-<?= $i ?>"
-                             class="svc-panel relative col-start-1 row-start-1 flex min-h-[430px] flex-col justify-end overflow-hidden lg:min-h-[490px]"
-                             data-svc-panel="<?= $i ?>"
-                             data-active="<?= $active ? 'true' : 'false' ?>"
-                             aria-labelledby="svc-tab-<?= $i ?>"
-                             aria-hidden="<?= $active ? 'false' : 'true' ?>">
-                        <img src="<?= e($imgLg) ?>"
-                             srcset="<?= e($s['image']) ?> 800w, <?= e($imgLg) ?> 1400w"
-                             sizes="(min-width: 1024px) 680px, 100vw"
-                             alt="<?= e($s['alt']) ?>"
-                             width="1400" height="1050"
-                             loading="lazy" decoding="async"
-                             class="absolute inset-0 h-full w-full object-cover">
-                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/35 to-brand-950/10 lg:bg-gradient-to-r lg:from-brand-950/75 lg:via-brand-950/30 lg:to-transparent" aria-hidden="true"></div>
-
-                        <div class="relative z-10 m-4 max-w-md rounded-2xl bg-brand-950/75 p-6 text-white ring-1 ring-white/15 backdrop-blur-md sm:m-7 sm:p-7">
-                            <div class="flex items-center gap-3">
-                                <span class="h-1 w-7 shrink-0 rounded-full bg-brand-300" aria-hidden="true"></span>
-                                <h3 class="font-display text-xl font-semibold leading-snug text-white sm:text-2xl"><?= e($s['name']) ?></h3>
-                            </div>
-                            <p class="mt-3 text-[15px] leading-relaxed text-white/85"><?= e($s['summary']) ?></p>
-
-                            <div class="mt-5 border-t border-white/20 pt-4">
-                                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-200">Care format &amp; availability</p>
-                                <div class="mt-2.5 flex flex-wrap gap-2">
-                                    <?php foreach ($availability as $pill): ?>
-                                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/15"><?= e($pill) ?></span>
-                                    <?php endforeach; ?>
-                                </div>
-                            </div>
-
-                            <div class="mt-6 flex flex-wrap items-center gap-3">
-                                <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-5 py-3 text-sm"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
-                                <a href="<?= e($s['url']) ?>" class="btn-glass px-5 py-3 text-sm">Learn more</a>
-                            </div>
+                <?php $i = 0; foreach ($services as $key => $s):
+                    $imgLg = $s['image_lg'] ?? $s['image'];
+                    $availability = $key === 'tms' ? ['In person', 'Brookline, MA'] : array_merge([$s['mode']], $s['states']);
+                ?>
+                <div id="svc-panel-<?= e($key) ?>" role="tabpanel" aria-labelledby="svc-tab-<?= e($key) ?>" data-svc-panel="<?= e($key) ?>"
+                     class="mt-8 grid overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-mist lg:grid-cols-2<?= $i === 0 ? '' : ' js-hidden' ?>">
+                    <div class="order-2 flex flex-col justify-center p-7 sm:p-10 lg:order-1 lg:p-14">
+                        <h3 class="font-display text-2xl font-semibold leading-snug text-brand-950 sm:text-3xl"><?= e($s['name']) ?></h3>
+                        <p class="mt-4 text-lg leading-relaxed text-ink/75"><?= e($s['summary']) ?></p>
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <?php foreach ($availability as $pill): ?>
+                            <span class="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-800"><?= e($pill) ?></span>
+                            <?php endforeach; ?>
                         </div>
-                    </article>
-                    <?php $i++; endforeach; ?>
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-6 py-3.5 text-[15px]"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
+                            <a href="<?= e($s['url']) ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn more<span class="sr-only"> about <?= e($s['name']) ?></span></a>
+                        </div>
+                    </div>
+                    <img src="<?= e($imgLg) ?>" srcset="<?= e($s['image']) ?> 800w, <?= e($imgLg) ?> 1400w" sizes="(min-width: 1024px) 620px, 100vw"
+                         alt="<?= e($s['alt']) ?>" width="1400" height="1050" loading="lazy" decoding="async"
+                         class="order-1 aspect-[4/3] h-full w-full object-cover lg:order-2 lg:aspect-auto lg:min-h-[440px]">
                 </div>
+                <?php $i++; endforeach; ?>
             </div>
         </div>
     </section>
 
+    <!-- ============ CONDITIONS ============ -->
+    <section class="py-14 lg:py-20" aria-labelledby="conditions-title">
+        <div class="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-4">
+                <p class="eyebrow">Conditions we treat</p>
+                <h2 id="conditions-title" class="section-title mt-4">Expert care for depression, <span class="font-light text-brand-800">anxiety and more</span></h2>
+                <a href="/mental-health-conditions/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">All conditions <?= icon('arrow', 'h-4 w-4') ?></a>
+            </div>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+                <?php foreach ($conditions as $label => $url): ?>
+                <li><a href="<?= e($url) ?>" class="group inline-flex items-center gap-2.5 rounded-full border border-brand-100 bg-white py-2 pl-2 pr-5 text-[15px] font-medium text-brand-950 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-card"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white"><?= condition_icon($label, 'h-8 w-8') ?></span><?= e($label) ?><span class="text-brand-500 transition group-hover:translate-x-0.5"><?= icon('arrow', 'h-4 w-4') ?></span></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </section>
+
     <!-- ============ EMPATHY / TMS CANDIDACY ============ -->
-    <section class="py-14 lg:py-20" aria-labelledby="empathy-title">
+    <section class="pb-14 lg:pb-20" aria-labelledby="empathy-title">
         <div class="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
             <div class="reveal order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-5 lg:max-w-none">
                 <img src="/assets/images/life-after-tms-therapy.webp" alt="Woman smiling calmly while holding a cup of coffee" width="900" height="675" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-[2rem] object-cover">
@@ -348,7 +331,7 @@ require __DIR__ . '/includes/header.php';
                         <dd>
                             <span class="block font-display text-3xl font-semibold tracking-tight text-brand-900 lg:text-4xl"><?= e($stat) ?></span>
                             <span class="mt-1.5 block text-[15px] leading-snug text-ink/80"><?= e($label) ?></span>
-                            <span class="mt-1.5 block text-xs font-medium text-ink/55"><?= e($cite) ?></span>
+                            <span class="mt-1.5 block text-xs font-medium text-ink/65"><?= e($cite) ?></span>
                         </dd>
                     </div>
                     <?php endforeach; ?>
@@ -457,22 +440,6 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <!-- ============ CONDITIONS ============ -->
-    <section class="pb-14 lg:pb-20" aria-labelledby="conditions-title">
-        <div class="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-4">
-                <p class="eyebrow">Conditions we treat</p>
-                <h2 id="conditions-title" class="section-title mt-4">Expert care for depression, <span class="font-light text-brand-800">anxiety and more</span></h2>
-                <a href="/mental-health-conditions/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">All conditions <?= icon('arrow', 'h-4 w-4') ?></a>
-            </div>
-            <ul class="flex flex-wrap gap-3 lg:col-span-8">
-                <?php foreach ($conditions as $label => $url): ?>
-                <li><a href="<?= e($url) ?>" class="group inline-flex items-center gap-2.5 rounded-full border border-brand-100 bg-white py-2 pl-2 pr-5 text-[15px] font-medium text-brand-950 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-card"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white"><?= condition_icon($label, 'h-8 w-8') ?></span><?= e($label) ?><span class="text-brand-500 transition group-hover:translate-x-0.5"><?= icon('arrow', 'h-4 w-4') ?></span></a></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    </section>
-
     <!-- ============ LOCATION (light editorial split + interactive office photo switcher) ============ -->
     <?php
     $officePhotos = [
@@ -515,7 +482,7 @@ require __DIR__ . '/includes/header.php';
     ];
     ?>
     <section class="bg-brand-50/60 py-14 lg:py-20" aria-labelledby="location-title">
-        <div class="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="container-page grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
             <div class="lg:col-span-5">
                 <p class="eyebrow">Visit our office</p>
                 <h2 id="location-title" class="section-title mt-4">TMS therapy in Brookline, <span class="font-light text-brand-800">near Boston</span></h2>

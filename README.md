@@ -197,6 +197,10 @@ Removed on purpose: the separate "Three simple steps" section (it repeated How T
 
 ---
 
+### Legal pages
+
+`/privacy-policies/`, `/hipaa-policy/`, `/terms-of-service/` and `/acceptable-use-policy/` share one layout, `includes/legal-page.php`. Each page folder holds a two-line `index.php`. The policy wording, copied from the current site (effective July 29, 2026), lives in `includes/legal/<slug>.html`. Edit the wording there, and change the effective date in `legal-page.php`. Any new page must also be added to `$pages` in `build.php`.
+
 ## 6. SEO requirements
 
 ### On-page (homepage)
