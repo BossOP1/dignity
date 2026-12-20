@@ -66,8 +66,8 @@ $services = [
         'image_lg' => '/assets/images/tms-therapy-room-magstim-1000.webp',
         'alt'      => 'TMS treatment room with a Magstim system and blue treatment chair at Dignity Brain Health in Brookline, MA',
         'summary'  => 'An FDA-cleared, non-drug treatment for depression when antidepressants haven’t been enough. No sedation, no downtime.',
-        'cta'      => 'Check if TMS is right for me',
-        'form_cta' => 'Start TMS intake',
+        'cta'      => 'Check If TMS Is Right for Me',
+        'form_cta' => 'Start TMS Intake',
     ],
     'medication' => [
         'name'     => 'Psychiatric medication management',
@@ -81,8 +81,8 @@ $services = [
         'image_lg' => '/assets/images/telehealth-medication-management-1400.webp',
         'alt'      => 'Dignity Brain Health clinician at a desk ready for a telehealth psychiatry appointment',
         'summary'  => 'Thoughtful evaluation and ongoing medication care from experienced psychiatric clinicians, by secure video.',
-        'cta'      => 'Book a medication visit',
-        'form_cta' => 'Start medication management intake',
+        'cta'      => 'Book a Medication Visit',
+        'form_cta' => 'Start Medication Management Intake',
     ],
     'therapy' => [
         'name'     => 'Therapy & counseling',
@@ -96,8 +96,8 @@ $services = [
         'image_lg' => '/assets/images/therapy-counseling-office-1400.webp',
         'alt'      => 'Calm, sunlit therapy office with a sofa and botanical artwork',
         'summary'  => 'Evidence-based talk therapy for anxiety, depression, stress and life transitions, from the comfort of home.',
-        'cta'      => 'Find a therapist',
-        'form_cta' => 'Start therapy intake',
+        'cta'      => 'Find a Therapist',
+        'form_cta' => 'Start Therapy Intake',
     ],
 ];
 

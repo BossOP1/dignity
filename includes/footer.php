@@ -73,7 +73,7 @@ $footerHead = 'text-[15px] font-semibold text-white';
                     <?php foreach (array_slice($conditions, 0, 5, true) as $label => $url): ?>
                     <li><a href="<?= e($url) ?>" class="<?= $footerLink ?>"><?= e($label) ?></a></li>
                     <?php endforeach; ?>
-                    <li><a href="/mental-health-conditions/" class="inline-flex items-center gap-1.5 font-semibold text-brand-200 transition hover:text-white">All conditions <?= icon('arrow', 'h-3.5 w-3.5') ?></a></li>
+                    <li><a href="/mental-health-conditions/" class="inline-flex items-center gap-1.5 font-semibold text-brand-200 transition hover:text-white">All Conditions <?= icon('arrow', 'h-3.5 w-3.5') ?></a></li>
                 </ul>
             </div>
 
@@ -133,11 +133,11 @@ $footerHead = 'text-[15px] font-semibold text-white';
         </div>
 
         <div class="mt-5 grid grid-cols-2 gap-2">
-            <button type="button" data-consent-action="reject" class="btn-secondary px-4 py-2.5 text-sm">Reject all</button>
-            <button type="button" data-consent-action="accept" class="btn-cta px-4 py-2.5 text-sm">Accept all</button>
+            <button type="button" data-consent-action="reject" class="btn-secondary px-4 py-2.5 text-sm">Reject All</button>
+            <button type="button" data-consent-action="accept" class="btn-cta px-4 py-2.5 text-sm">Accept All</button>
         </div>
         <button type="button" data-consent-action="customize" class="mt-3 w-full text-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline" aria-controls="cookie-prefs" aria-expanded="false">Customize</button>
-        <button type="button" data-consent-action="save" class="btn-cta mt-3 hidden w-full px-4 py-2.5 text-sm">Save my choices</button>
+        <button type="button" data-consent-action="save" class="btn-cta mt-3 hidden w-full px-4 py-2.5 text-sm">Save My Choices</button>
     </div>
 </div>
 

@@ -124,7 +124,7 @@ $nav = [
             </ul>
 
             <div class="flex items-center gap-2">
-                <a href="<?= ($page['path'] ?? '/') === '/' ? '#get-started' : '/#get-started' ?>" class="btn-cta px-5 py-2.5 text-sm lg:px-6 lg:py-3 lg:text-[15px]">Get started</a>
+                <a href="<?= ($page['path'] ?? '/') === '/' ? '#get-started' : '/#get-started' ?>" class="btn-cta px-5 py-2.5 text-sm lg:px-6 lg:py-3 lg:text-[15px]">Get Started</a>
                 <button type="button" id="nav-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 lg:hidden" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
                     <span class="menu-open-icon"><?= icon('menu', 'h-6 w-6') ?></span>
                     <span class="menu-close-icon hidden"><?= icon('close', 'h-6 w-6') ?></span>

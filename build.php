@@ -146,7 +146,7 @@ $notFound = <<<HTML
 <img src="/assets/images/dignity-brain-health-logo.webp" alt="Dignity Brain Health" width="800" height="169" class="mx-auto h-10 w-auto">
 <h1 class="mt-10 font-display text-3xl font-semibold text-brand-950">This page is on its way</h1>
 <p class="mx-auto mt-4 max-w-md text-ink/75">We're rebuilding our website. The page you're looking for isn't ready yet.</p>
-<a href="/" class="btn-cta mt-8 px-6 py-3">Back to the homepage</a>
+<a href="/" class="btn-cta mt-8 px-6 py-3">Back to the Homepage</a>
 <p class="mt-6 text-sm text-ink/65">Or call us at <a href="tel:+16178557288" class="font-semibold text-brand-800">(617) 855-7288</a></p>
 </main>
 </body>

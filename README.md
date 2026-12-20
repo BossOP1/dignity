@@ -60,7 +60,7 @@ Every visitor should come away believing:
 **Feel:** modern, sophisticated, warm, trustworthy, hopeful. It should combine the credibility of an academic medical center with the warmth of a boutique practice.
 
 ### Client direction (Dec 16, 2026)
-- **CTA text uses sentence case**: only the first letter is capitalized ("Get started", "Check if TMS is right for me"). Never Title Case.
+- **CTA text uses Title Case**: main words capitalized, short words (a, an, the, and, for, to, of, in, on) lowercase unless first ("Get Started", "Check If TMS Is Right for Me", "Check My Coverage"). Applies to buttons and arrow links, not to running text.
 - **Sticky top banner** that follows the visitor while scrolling: announcement bar (accepting new patients · phone) + navigation with an always-visible **Get started** button.
 - **More vibrant CTAs** than cambridgepsych.org: electric-violet gradient (`#6F00FF → #9A40FF`) with a glow shadow.
 - **Media mentions / logos strip on the homepage** for social trust, directly under the hero.

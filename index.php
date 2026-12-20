@@ -133,9 +133,9 @@ require __DIR__ . '/includes/header.php';
                 </p>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
                     <a href="#get-started" class="btn-cta px-7 py-4 text-base">
-                        Find the right care for me <?= icon('arrow', 'h-5 w-5') ?>
+                        Find the Right Care for Me <?= icon('arrow', 'h-5 w-5') ?>
                     </a>
-                    <a href="#services" class="btn-glass px-7 py-4 text-base">Explore our services</a>
+                    <a href="#services" class="btn-glass px-7 py-4 text-base">Explore Our Services</a>
                 </div>
             </div>
         </div>
@@ -218,7 +218,7 @@ require __DIR__ . '/includes/header.php';
                         </div>
                         <div class="mt-8 flex flex-wrap items-center gap-3">
                             <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-6 py-3.5 text-[15px]"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
-                            <a href="<?= e($s['url']) ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn more<span class="sr-only"> about <?= e($s['name']) ?></span></a>
+                            <a href="<?= e($s['url']) ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn More<span class="sr-only"> about <?= e($s['name']) ?></span></a>
                         </div>
                     </div>
                     <img src="<?= e($imgLg) ?>" srcset="<?= e($s['image']) ?> 800w, <?= e($imgLg) ?> 1400w" sizes="(min-width: 1024px) 620px, 100vw"
@@ -236,7 +236,7 @@ require __DIR__ . '/includes/header.php';
             <div class="lg:col-span-4">
                 <p class="eyebrow">Conditions we treat</p>
                 <h2 id="conditions-title" class="section-title mt-4">Expert care for depression, <span class="font-light text-brand-800">anxiety and more</span></h2>
-                <a href="/mental-health-conditions/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">All conditions <?= icon('arrow', 'h-4 w-4') ?></a>
+                <a href="/mental-health-conditions/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">All Conditions <?= icon('arrow', 'h-4 w-4') ?></a>
             </div>
             <ul class="flex flex-wrap gap-3 lg:col-span-8">
                 <?php foreach ($conditions as $label => $url): ?>
@@ -269,7 +269,7 @@ require __DIR__ . '/includes/header.php';
                     <li class="flex items-start gap-3 text-[15px] leading-snug text-ink/80"><?= icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-brand-600') ?><?= e($item) ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="#get-started" data-service="tms" class="btn-cta mt-9 px-7 py-4 text-base">See if I’m a candidate <?= icon('arrow', 'h-5 w-5') ?></a>
+                <a href="#get-started" data-service="tms" class="btn-cta mt-9 px-7 py-4 text-base">See If I’m a Candidate <?= icon('arrow', 'h-5 w-5') ?></a>
             </div>
         </div>
     </section>
@@ -284,7 +284,7 @@ require __DIR__ . '/includes/header.php';
                     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">
                         TMS uses magnetic pulses to stimulate the areas of the brain that regulate mood. You stay awake and comfortable, and you can drive yourself home after each session.
                     </p>
-                    <a href="/tms-therapy-brookline-ma/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Read the complete guide to TMS therapy <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="/tms-therapy-brookline-ma/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Read the Complete Guide to TMS Therapy <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
                 <div class="reveal lg:col-span-5">
                     <div class="overflow-hidden rounded-[1.75rem] bg-white p-2 shadow-soft ring-1 ring-mist">
@@ -356,14 +356,14 @@ require __DIR__ . '/includes/header.php';
                     <p class="mt-4 text-lg leading-relaxed text-ink/75">
                         His work has appeared in <em>The New England Journal of Medicine</em>, <em>The American Journal of Psychiatry</em> and <em>The Lancet Psychiatry</em>, and he leads a team of board-certified and licensed clinicians.
                     </p>
-                    <a href="/about/" class="btn-secondary mt-8 px-6 py-3 text-sm">About our practice <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="/about/" class="btn-secondary mt-8 px-6 py-3 text-sm">About Our Practice <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
             </div>
 
             <div class="mt-14 border-t border-mist pt-10">
                 <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <h3 class="font-display text-2xl font-semibold text-brand-950">Our clinical team</h3>
-                    <a href="/our-team/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Meet the full team <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="/our-team/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Meet the Full Team <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
                 <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-8">
                     <?php foreach ($team as [$name, $cred, $slug]): ?>
@@ -390,7 +390,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
                 <div class="flex items-center gap-3">
                     <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-secondary whitespace-nowrap px-5 py-3 text-sm">
-                        <span class="hidden text-amber-400 sm:flex" aria-hidden="true"><?= str_repeat(icon('star', 'h-4 w-4'), 5) ?></span><span class="text-amber-400 sm:hidden" aria-hidden="true"><?= icon('star', 'h-4 w-4') ?></span> Google reviews
+                        <span class="hidden text-amber-400 sm:flex" aria-hidden="true"><?= str_repeat(icon('star', 'h-4 w-4'), 5) ?></span><span class="text-amber-400 sm:hidden" aria-hidden="true"><?= icon('star', 'h-4 w-4') ?></span> Google Reviews
                     </a>
                     <button type="button" class="slider-prev flex h-12 w-12 items-center justify-center rounded-full border border-brand-100 bg-white text-brand-800 shadow-sm transition hover:border-brand-500 hover:bg-brand-50 disabled:opacity-40" aria-controls="reviews-track" aria-label="Previous review"><?= icon('arrow', 'h-5 w-5 rotate-180') ?></button>
                     <button type="button" class="slider-next flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-cta transition hover:bg-brand-700 disabled:opacity-40" aria-controls="reviews-track" aria-label="Next review"><?= icon('arrow', 'h-5 w-5') ?></button>
@@ -417,7 +417,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
                 <div class="slider-dots mt-2 flex justify-center" aria-label="Choose review"></div>
             </div>
-            <p class="mt-6 text-center text-xs text-ink/65">Individual experiences; results vary. <a href="/reviews/" class="font-semibold text-brand-800 underline underline-offset-2">Read more patient reviews</a></p>
+            <p class="mt-6 text-center text-xs text-ink/65">Individual experiences; results vary. <a href="/reviews/" class="font-semibold text-brand-800 underline underline-offset-2">Read More Patient Reviews</a></p>
         </div>
     </section>
 
@@ -436,7 +436,7 @@ require __DIR__ . '/includes/header.php';
                 </li>
                 <?php endforeach; ?>
             </ul>
-            <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/75"><strong class="font-semibold text-ink">Medicare and MassHealth are accepted for TMS therapy</strong>, not for medication management or therapy. <a href="/insurance/" class="font-semibold text-brand-800 underline underline-offset-2">Check my coverage</a></p>
+            <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/75"><strong class="font-semibold text-ink">Medicare and MassHealth are accepted for TMS therapy</strong>, not for medication management or therapy. <a href="/insurance/" class="font-semibold text-brand-800 underline underline-offset-2">Check My Coverage</a></p>
         </div>
     </section>
 
@@ -504,8 +504,8 @@ require __DIR__ . '/includes/header.php';
                 </dl>
 
                 <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-cta px-6 py-3.5 text-[15px]">Get directions <?= icon('arrow', 'h-4 w-4') ?></a>
-                    <a href="#get-started" data-service="tms" class="btn-secondary px-6 py-3.5 text-[15px]">Book a visit</a>
+                    <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-cta px-6 py-3.5 text-[15px]">Get Directions <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="#get-started" data-service="tms" class="btn-secondary px-6 py-3.5 text-[15px]">Book a Visit</a>
                 </div>
             </div>
 
@@ -564,7 +564,7 @@ require __DIR__ . '/includes/header.php';
                 <p class="eyebrow">FAQ</p>
                 <h2 id="faq-title" class="section-title mt-4">Questions, <span class="font-light text-brand-800">answered</span></h2>
                 <p class="mt-4 text-ink/75">Can’t find what you’re looking for? Call us at <a href="tel:<?= e($site['phone_e164']) ?>" class="font-semibold text-brand-800 underline underline-offset-2"><?= e($site['phone']) ?></a>.</p>
-                <a href="/faqs/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">See all FAQs <?= icon('arrow', 'h-4 w-4') ?></a>
+                <a href="/faqs/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">See All FAQs <?= icon('arrow', 'h-4 w-4') ?></a>
             </div>
             <div class="divide-y divide-mist rounded-3xl border border-mist bg-white lg:col-span-8">
                 <?php foreach ($faqs as $i => $f): ?>
@@ -623,7 +623,7 @@ require __DIR__ . '/includes/header.php';
                         <div class="flex flex-col gap-3">
                             <?php foreach ($services as $key => $s): ?>
                             <a href="<?= e($s['intake']) ?>" class="<?= $key === 'tms' ? 'btn-cta py-4' : 'btn-secondary bg-white py-3.5' ?> w-full justify-between px-6 text-[15px]">
-                                <span class="text-left"><?= e($key === 'tms' ? 'Start TMS intake' : $s['short']) ?><span class="block text-xs font-medium <?= $key === 'tms' ? 'text-white/80' : 'text-ink/65' ?>"><?= e($s['mode']) ?> · <?= e($s['where']) ?></span></span>
+                                <span class="text-left"><?= e($key === 'tms' ? 'Start TMS Intake' : ucwords($s['short'])) ?><span class="block text-xs font-medium <?= $key === 'tms' ? 'text-white/80' : 'text-ink/65' ?>"><?= e($s['mode']) ?> · <?= e($s['where']) ?></span></span>
                                 <?= icon('arrow', 'h-5 w-5 shrink-0') ?>
                             </a>
                             <?php endforeach; ?>

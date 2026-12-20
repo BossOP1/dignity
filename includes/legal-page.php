@@ -120,7 +120,7 @@ require __DIR__ . '/header.php';
                 <div class="hidden rounded-2xl bg-brand-950 p-6 text-white lg:block">
                     <p class="font-semibold">Questions about your privacy?</p>
                     <p class="mt-2 text-sm text-white/70">We are happy to explain how we protect your information.</p>
-                    <a href="mailto:<?= e($site['privacy_email']) ?>" class="mt-4 flex items-center gap-2 text-sm font-semibold text-brand-200 hover:text-white"><?= icon('mail', 'h-4 w-4 shrink-0') ?>Email our privacy officer</a>
+                    <a href="mailto:<?= e($site['privacy_email']) ?>" class="mt-4 flex items-center gap-2 text-sm font-semibold text-brand-200 hover:text-white"><?= icon('mail', 'h-4 w-4 shrink-0') ?>Email Our Privacy Officer</a>
                     <a href="tel:<?= e($site['phone_e164']) ?>" class="mt-2 flex items-center gap-2 text-sm font-semibold text-brand-200 hover:text-white"><?= icon('phone', 'h-4 w-4 shrink-0') ?><?= e($site['phone']) ?></a>
                 </div>
             </div>
