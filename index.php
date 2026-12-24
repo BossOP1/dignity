@@ -220,7 +220,7 @@ require __DIR__ . '/includes/header.php';
                             <?php endforeach; ?>
                         </div>
                         <div class="mt-8 flex flex-wrap items-center gap-3">
-                            <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-6 py-3.5 text-[15px]"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
+                            <a href="/contact-us/#form-<?= e($key) ?>" class="btn-cta px-6 py-3.5 text-[15px]"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
                             <a href="<?= $key === 'tms' ? '#how-tms-works' : '#faq' ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn More<span class="sr-only"> about <?= e($s['name']) ?></span></a>
                         </div>
                     </div>
@@ -275,7 +275,7 @@ require __DIR__ . '/includes/header.php';
                     <?php endforeach; ?>
                 </ul>
                 <p class="mt-5 text-sm text-ink/65">Eligibility for TMS is determined through a clinical evaluation.</p>
-                <a href="#get-started" data-service="tms" class="btn-cta mt-8 px-7 py-4 text-base">See If I’m a Candidate <?= icon('arrow', 'h-5 w-5') ?></a>
+                <a href="/contact-us/#form-tms" class="btn-cta mt-8 px-7 py-4 text-base">See If I’m a Candidate <?= icon('arrow', 'h-5 w-5') ?></a>
             </div>
         </div>
     </section>
@@ -446,7 +446,7 @@ require __DIR__ . '/includes/header.php';
             </ul>
             <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/75"><strong class="font-semibold text-ink">Medicare and MassHealth are accepted for TMS therapy</strong>, not for medication management or therapy.</p>
             <div class="mt-7 flex justify-center">
-                <a href="#get-started" data-service="tms" class="btn-cta px-7 py-4 text-base">Check My Coverage <?= icon('arrow', 'h-5 w-5') ?></a>
+                <a href="/contact-us/#form-tms" class="btn-cta px-7 py-4 text-base">Check My Coverage <?= icon('arrow', 'h-5 w-5') ?></a>
             </div>
         </div>
     </section>
@@ -512,7 +512,7 @@ require __DIR__ . '/includes/header.php';
                 <p class="mt-3 px-1 text-sm text-ink/65">Questions? Call <a href="tel:<?= e($site['phone_e164']) ?>" class="underline underline-offset-2 hover:text-brand-800"><?= e($site['phone']) ?></a></p>
 
                 <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a href="#get-started" data-service="tms" class="btn-cta px-6 py-3.5 text-[15px]">Get Started With TMS <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="/contact-us/#form-tms" class="btn-cta px-6 py-3.5 text-[15px]">Get Started With TMS <?= icon('arrow', 'h-4 w-4') ?></a>
                     <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-secondary px-6 py-3.5 text-[15px]">Get Directions</a>
                 </div>
             </div>
@@ -616,7 +616,15 @@ require __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="lg:col-span-5">
-                        <?php require __DIR__ . '/includes/hubspot-forms.php'; ?>
+                        <?php /* Forms live on the Contact page; each button opens it with that service's form selected. */ ?>
+                        <div class="flex flex-col gap-3">
+                            <?php foreach ($services as $key => $s): ?>
+                            <a href="/contact-us/#form-<?= e($key) ?>" class="<?= $key === 'tms' ? 'btn-cta py-4' : 'btn-secondary bg-white py-3.5' ?> w-full justify-between px-6 text-[15px]">
+                                <span class="text-left"><?= e($s['short']) ?><span class="block text-xs font-medium <?= $key === 'tms' ? 'text-white/80' : 'text-ink/65' ?>"><?= e($s['mode']) ?> · <?= e($s['where']) ?></span></span>
+                                <?= icon('arrow', 'h-5 w-5 shrink-0') ?>
+                            </a>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                 </div>
             </div>

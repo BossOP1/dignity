@@ -199,7 +199,7 @@ Removed on purpose: the separate "Three simple steps" section (it repeated How T
 
 ### Contact page (`/contact-us/`)
 
-`contact-us/index.php`: office details plus the **HubSpot intake forms**, the same three forms the live site embeds on its intake pages (portal `50091552`, IDs in `includes/config.php`). The tabbed form block lives in `includes/hubspot-forms.php` and is shared with the homepage "Get started" section. The live site's contact form is a WordPress (Elementor) form, not HubSpot; if the client wants a general "Reach Out" form in HubSpot, create it there and add it as a fourth form.
+`contact-us/index.php`: office details plus the **HubSpot intake forms**, the same three forms the live site embeds on its intake pages (portal `50091552`, IDs in `includes/config.php`). The tabbed form block lives in `includes/hubspot-forms.php`. The homepage has no form: its CTAs link to `/contact-us/#form-tms` (or `-medication`, `-therapy`), which opens that tab. The live site's contact form is a WordPress (Elementor) form, not HubSpot; if the client wants a general "Reach Out" form in HubSpot, create it there and add it as a fourth form.
 
 ### Legal pages
 

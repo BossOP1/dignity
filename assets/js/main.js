@@ -126,6 +126,17 @@
     var link = e.target.closest('a[data-service]');
     if (link) selectService(link.dataset.service);
   });
+  // Contact page: /contact-us/#form-<key> opens that service's form (linked from the homepage)
+  function formFromHash() {
+    var m = /^#form-([a-z]+)$/.exec(location.hash);
+    if (!m || !document.querySelector('[data-panel="' + m[1] + '"]')) return;
+    selectService(m[1]);
+    var block = document.querySelector('[data-hs-forms]');
+    var section = block && block.closest('section');
+    if (section) section.scrollIntoView({ block: 'start' });
+  }
+  formFromHash();
+  window.addEventListener('hashchange', formFromHash);
 
   // HubSpot: load the embed script (current "hs-form-frame" forms) once a form block nears the viewport.
   // The script renders every .hs-form-frame on the page, including those in hidden tab panels.
