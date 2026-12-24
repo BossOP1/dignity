@@ -7,25 +7,30 @@ $canonical = SITE_URL . ($page['path'] ?? '/');
 $ogImage   = SITE_URL . ($page['og_image'] ?? '/assets/images/og-tms-therapy-brookline.jpg');
 $cssVer    = is_file(__DIR__ . '/../dist/styles.css') ? filemtime(__DIR__ . '/../dist/styles.css') : '1';
 
+// Until the inner pages are built, links point to homepage sections ("/#...") or the Contact page.
+// The original page URLs stay in config.php ($services[*]['url'], $conditions) for when those pages exist.
 $nav = [
-    ['Services', '/mental-health-services/', [
-        ['TMS therapy in Brookline', '/tms-therapy-brookline-ma/'],
-        ['Medication management', '/psychiatric-medication-management/'],
-        ['Therapy & counseling', '/online-therapy/'],
-        ['Online psychiatrist', '/online-psychiatrist/'],
+    ['Services', '/#services', [
+        ['TMS Therapy', '/#service-tms'],
+        ['Medication Management', '/#service-medication'],
+        ['Therapy & Counseling', '/#service-therapy'],
     ]],
-    ['Conditions', '/mental-health-conditions/', array_map(fn($k, $v) => [$k, $v], array_keys($conditions), $conditions)],
-    ['Insurance', '/insurance/', []],
-    ['About', '/about/', [
-        ['About us', '/about/'],
-        ['Our team', '/our-team/'],
-        ['Patient reviews', '/reviews/'],
-        ['Careers', '/careers/'],
+    ['Conditions', '/#conditions', []],
+    // In-person office vs. states served by telehealth (kick-off call).
+    ['Locations', '/#location', [
+        ['Brookline, MA (In-Person TMS)', '/#location'],
+        ['Massachusetts (Telehealth)', '/#service-medication'],
+        ['Florida (Telehealth)', '/#service-medication'],
+        ['New Hampshire (Telehealth)', '/#service-medication'],
+        ['New Jersey (Telehealth)', '/#service-medication'],
+        ['Texas (Telehealth Therapy)', '/#service-therapy'],
     ]],
-    ['Resources', '/faqs/', [
-        ['FAQ', '/faqs/'],
-        ['Blog', '/blog/'],
+    ['Insurance', '/#insurance', []],
+    ['About', '/#team', [
+        ['Our Leadership & Team', '/#team'],
+        ['Patient Reviews', '/#reviews'],
     ]],
+    ['FAQ', '/#faq', []],
     ['Contact', '/contact-us/', []],
 ];
 ?><!DOCTYPE html>
@@ -83,22 +88,19 @@ $nav = [
 <?php $transparent = !empty($page['transparent_header']); ?>
 <header id="site-header" class="<?= $transparent ? 'header-transparent fixed inset-x-0' : 'sticky' ?> top-0 z-50 transition-shadow duration-300">
     <div class="top-bar bg-brand-900 text-white transition-colors duration-300">
-        <div class="container-page flex items-center justify-between gap-4 py-2 text-[13px] sm:text-sm">
+        <div class="container-page flex items-center justify-center gap-4 py-2 text-[13px] sm:text-sm">
             <p class="flex min-w-0 items-center gap-2">
                 <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                     <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-300 opacity-75 motion-reduce:animate-none"></span>
                     <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-300"></span>
                 </span>
-                <span class="truncate"><strong class="font-semibold">Accepting new patients</strong><span class="hidden md:inline"> · Many seen within 5 business days · Most major insurance accepted</span></span>
+                <span class="truncate"><strong class="font-semibold">Accepting New Patients</strong><span class="hidden sm:inline"><span class="mx-2 text-white/40" aria-hidden="true">|</span>In-Person &amp; Online Care</span><span class="hidden md:inline"><span class="mx-2 text-white/40" aria-hidden="true">|</span>Most Major Insurance Plans Accepted</span></span>
             </p>
-            <a href="tel:<?= e($site['phone_e164']) ?>" class="flex shrink-0 items-center gap-1.5 font-semibold hover:text-brand-100">
-                <?= icon('phone', 'h-4 w-4') ?><span><?= e($site['phone']) ?></span>
-            </a>
         </div>
     </div>
 
     <div class="nav-bar border-b border-mist bg-white/95 backdrop-blur transition-colors duration-300 supports-[backdrop-filter]:bg-white/85">
-        <nav class="container-page flex h-16 items-center justify-between gap-6 lg:h-20" aria-label="Main">
+        <nav class="container-page flex h-16 items-center justify-between gap-4 lg:h-20" aria-label="Main">
             <a href="/" class="shrink-0" aria-label="Dignity Brain Health home">
                 <img src="/assets/images/dignity-brain-health-logo.webp" alt="Dignity Brain Health" width="800" height="169" class="logo-color h-8 w-auto lg:h-10">
                 <?php if ($transparent): ?>
@@ -106,10 +108,10 @@ $nav = [
                 <?php endif; ?>
             </a>
 
-            <ul class="hidden items-center gap-1 lg:flex">
+            <ul class="hidden items-center gap-0.5 xl:flex">
                 <?php foreach ($nav as [$label, $href, $children]): ?>
                 <li class="group relative">
-                    <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-medium text-ink/80 transition hover:bg-brand-50 hover:text-brand-800"<?= $children ? ' aria-haspopup="true"' : '' ?>>
+                    <a href="<?= e($href) ?>" class="nav-link flex items-center gap-1 rounded-full px-2.5 py-2 2xl:px-3 text-[15px] font-medium text-ink/80 transition hover:bg-brand-50 hover:text-brand-800"<?= $children ? ' aria-haspopup="true"' : '' ?>>
                         <?= e($label) ?><?php if ($children): ?><?= icon('chevron', 'h-3.5 w-3.5 opacity-60') ?><?php endif; ?>
                     </a>
                     <?php if ($children): ?>
@@ -125,7 +127,7 @@ $nav = [
 
             <div class="flex items-center gap-2">
                 <a href="<?= ($page['path'] ?? '/') === '/' ? '#get-started' : '/#get-started' ?>" class="btn-cta px-5 py-2.5 text-sm lg:px-6 lg:py-3 lg:text-[15px]">Get Started</a>
-                <button type="button" id="nav-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 lg:hidden" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
+                <button type="button" id="nav-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-brand-50 xl:hidden" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
                     <span class="menu-open-icon"><?= icon('menu', 'h-6 w-6') ?></span>
                     <span class="menu-close-icon hidden"><?= icon('close', 'h-6 w-6') ?></span>
                 </button>
@@ -133,7 +135,7 @@ $nav = [
         </nav>
 
         <!-- Mobile navigation -->
-        <div id="mobile-nav" class="hidden max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-mist bg-white lg:hidden">
+        <div id="mobile-nav" class="hidden max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-mist bg-white xl:hidden">
             <ul class="container-page space-y-1 py-4">
                 <?php foreach ($nav as [$label, $href, $children]): ?>
                 <li>

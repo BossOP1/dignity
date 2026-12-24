@@ -11,8 +11,7 @@ $footerHead = 'text-[15px] font-semibold text-white';
     <!-- Crisis notice -->
     <div class="border-b border-white/10 bg-white/[0.03]">
         <p class="container-page py-3.5 text-center text-sm text-white/75">
-            <strong class="font-semibold text-white">In crisis or thinking about suicide?</strong>
-            Call or text <a href="tel:988" class="font-semibold text-white underline underline-offset-2">988</a> (Suicide &amp; Crisis Lifeline) or dial <a href="tel:911" class="font-semibold text-white underline underline-offset-2">911</a>. We are not an emergency service.
+            If you are experiencing a mental health crisis, call or text <a href="tel:988" class="font-semibold text-white underline underline-offset-2">988</a> for the Suicide &amp; Crisis Lifeline. If you are in immediate danger or experiencing a medical emergency, call <a href="tel:911" class="font-semibold text-white underline underline-offset-2">911</a>. Dignity Brain Health does not provide emergency services.
         </p>
     </div>
 
@@ -47,7 +46,7 @@ $footerHead = 'text-[15px] font-semibold text-white';
             <div class="col-span-2 lg:col-span-4 lg:pr-8">
                 <img src="/assets/images/dignity-brain-health-logo-white.webp" alt="Dignity Brain Health" width="800" height="169" loading="lazy" class="h-10 w-auto">
                 <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-                    Harvard Medical School–trained leadership. In-person TMS therapy in Brookline, plus telehealth psychiatry and therapy. Caring for patients since <?= e($site['founded']) ?>.
+                    Dignity Brain Health provides in-person TMS therapy in Brookline, MA, and online psychiatric medication management and counseling. Combining Harvard-trained clinical leadership with personalized mental health care since <?= e($site['founded']) ?>.
                 </p>
                 <ul class="mt-6 flex items-center gap-3" aria-label="Social media">
                     <?php foreach ($site['social'] as $label => $url): ?>
@@ -60,10 +59,9 @@ $footerHead = 'text-[15px] font-semibold text-white';
                 <h3 class="<?= $footerHead ?>">Services</h3>
                 <ul class="mt-4 space-y-3 text-sm">
                     <?php foreach ($services as $s): ?>
-                    <li><a href="<?= e($s['url']) ?>" class="<?= $footerLink ?>"><?= e($s['short']) ?></a></li>
+                    <li><a href="<?= e($s['home']) ?>" class="<?= $footerLink ?>"><?= e($s['short']) ?></a></li>
                     <?php endforeach; ?>
-                    <li><a href="/online-psychiatrist/" class="<?= $footerLink ?>">Online psychiatrist</a></li>
-                    <li><a href="/insurance/" class="<?= $footerLink ?>">Insurance</a></li>
+                    <li><a href="/#insurance" class="<?= $footerLink ?>">Insurance</a></li>
                 </ul>
             </div>
 
@@ -71,20 +69,20 @@ $footerHead = 'text-[15px] font-semibold text-white';
                 <h3 class="<?= $footerHead ?>">Conditions we treat</h3>
                 <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm lg:grid-cols-1">
                     <?php foreach (array_slice($conditions, 0, 5, true) as $label => $url): ?>
-                    <li><a href="<?= e($url) ?>" class="<?= $footerLink ?>"><?= e($label) ?></a></li>
+                    <li><a href="/#conditions" class="<?= $footerLink ?>"><?= e($label) ?></a></li>
                     <?php endforeach; ?>
-                    <li><a href="/mental-health-conditions/" class="inline-flex items-center gap-1.5 font-semibold text-brand-200 transition hover:text-white">All Conditions <?= icon('arrow', 'h-3.5 w-3.5') ?></a></li>
+                    <li><a href="/#conditions" class="inline-flex items-center gap-1.5 font-semibold text-brand-200 transition hover:text-white">All Conditions <?= icon('arrow', 'h-3.5 w-3.5') ?></a></li>
                 </ul>
             </div>
 
             <div class="lg:col-span-3">
                 <h3 class="<?= $footerHead ?>">Telehealth by state</h3>
                 <ul class="mt-4 space-y-3 text-sm">
-                    <li><a href="/online-psychiatrist-massachusetts/" class="<?= $footerLink ?>">Massachusetts</a></li>
-                    <li><a href="/online-psychiatrist-florida/" class="<?= $footerLink ?>">Florida</a></li>
-                    <li><a href="/online-psychiatrist-new-hampshire/" class="<?= $footerLink ?>">New Hampshire</a></li>
-                    <li><a href="/online-psychiatrist-new-jersey/" class="<?= $footerLink ?>">New Jersey</a></li>
-                    <li><a href="/online-therapist-texas/" class="<?= $footerLink ?>">Texas <span class="ml-1 text-white/60">(therapy)</span></a></li>
+                    <li><a href="/#service-medication" class="<?= $footerLink ?>">Massachusetts</a></li>
+                    <li><a href="/#service-medication" class="<?= $footerLink ?>">Florida</a></li>
+                    <li><a href="/#service-medication" class="<?= $footerLink ?>">New Hampshire</a></li>
+                    <li><a href="/#service-medication" class="<?= $footerLink ?>">New Jersey</a></li>
+                    <li><a href="/#service-therapy" class="<?= $footerLink ?>">Texas <span class="ml-1 text-white/60">(Therapy &amp; Counseling)</span></a></li>
                 </ul>
             </div>
         </div>

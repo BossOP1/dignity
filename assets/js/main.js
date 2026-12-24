@@ -127,37 +127,25 @@
     if (link) selectService(link.dataset.service);
   });
 
-  // HubSpot: load the embed script only when the form section is near the viewport
+  // HubSpot: load the embed script (current "hs-form-frame" forms) once a form block nears the viewport.
+  // The script renders every .hs-form-frame on the page, including those in hidden tab panels.
   var hs = window.DBH_HUBSPOT || {};
-  var hsLoaded = false, hsLoading = false, pending = [];
-  function loadHubSpot(key) {
-    var el = document.getElementById('hs-form-' + key);
-    if (!el || el.dataset.rendered || !hs.portal_id) return;
-    if (hsLoaded) return renderForm(el);
-    pending.push(el);
-    if (hsLoading) return;
+  var hsLoading = false;
+  function loadHubSpot() {
+    if (hsLoading || !hs.portal_id || !document.querySelector('.hs-form-frame')) return;
     hsLoading = true;
     var s = document.createElement('script');
-    s.src = 'https://js.hsforms.net/forms/embed/v2.js';
-    s.async = true;
-    s.onload = function () { hsLoaded = true; pending.forEach(renderForm); pending = []; };
+    s.src = 'https://js.hsforms.net/forms/embed/' + encodeURIComponent(hs.portal_id) + '.js';
+    s.defer = true;
     document.head.appendChild(s);
   }
-  function renderForm(el) {
-    if (el.dataset.rendered || !window.hbspt) return;
-    el.dataset.rendered = '1';
-    el.innerHTML = '';
-    window.hbspt.forms.create({ region: hs.region || 'na1', portalId: hs.portal_id, formId: el.dataset.formId, target: '#' + el.id });
-  }
-  var start = document.getElementById('get-started');
-  if (start && 'IntersectionObserver' in window) {
+  var hsBlock = document.querySelector('[data-hs-forms]');
+  if (hsBlock && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting) {
-        var active = document.querySelector('.service-tab[aria-selected="true"]');
-        loadHubSpot(active ? active.dataset.tab : 'tms');
-        obs.disconnect();
-      }
-    }, { rootMargin: '400px' }).observe(start);
+      if (entries[0].isIntersecting) { loadHubSpot(); obs.disconnect(); }
+    }, { rootMargin: '400px' }).observe(hsBlock);
+  } else if (hsBlock) {
+    loadHubSpot();
   }
 
   // Review slider: native scroll-snap + arrows, dots and gentle autoplay
@@ -283,6 +271,25 @@
         showSvc(svcTabs[(i + dir + svcTabs.length) % svcTabs.length].dataset.svcTab, true);
       });
     });
+    // Links like /#service-medication open that service's tab and scroll to the section
+    // (nav, footer and other pages link here until the service pages exist).
+    var svcSection = document.getElementById('services');
+    function openSvcFromHash(hash) {
+      var m = /^#service-([a-z]+)$/.exec(hash || '');
+      if (!m || !svc.querySelector('[data-svc-panel="' + m[1] + '"]')) return false;
+      showSvc(m[1]);
+      if (svcSection) svcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="#service-"]');
+      if (!a || a.pathname !== location.pathname) return;
+      if (openSvcFromHash(a.hash)) {
+        e.preventDefault();
+        history.replaceState(null, '', a.hash);   // the mobile menu closes itself on link clicks
+      }
+    });
+    if (location.hash) setTimeout(function () { openSvcFromHash(location.hash); }, 0);
   }
 
   // Visit our office interactive photo switcher
@@ -324,4 +331,5 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); showOffice(oIdx + 1); }
     });
   }
+
 })();

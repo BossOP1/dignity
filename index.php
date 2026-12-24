@@ -64,7 +64,9 @@ $schema = [
         [
             '@type'      => 'Person',
             '@id'        => SITE_URL . '/#omar-haque',
-            'name'       => 'Omar Haque, MD',
+            'name'       => 'Omar Haque',
+            'honorificPrefix' => 'Dr.',
+            'honorificSuffix' => 'MD, PhD',
             'jobTitle'   => 'Founder & Medical Director',
             'image'      => SITE_URL . '/assets/images/team/omar-haque-md.webp',
             'alumniOf'   => ['@type' => 'CollegeOrUniversity', 'name' => 'Harvard Medical School'],
@@ -125,11 +127,11 @@ require __DIR__ . '/includes/header.php';
         <div class="container-page flex min-h-[100svh] flex-col justify-end pb-28 pt-36 md:min-h-[720px] md:justify-center md:pb-36 md:pt-40 lg:min-h-[780px]">
             <div class="max-w-3xl text-white [text-shadow:0_1px_2px_rgba(26,0,102,.35),0_2px_28px_rgba(26,0,102,.55)]">
                 <h1 id="hero-title" class="font-display text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-                    <span class="block font-semibold">Expert psychiatric care</span>
-                    <span class="mt-2 block font-light text-brand-100">in Brookline &amp; online</span>
+                    <span class="block font-semibold">Expert psychiatric care,</span>
+                    <span class="mt-2 block font-light text-brand-100">centered on you.</span>
                 </h1>
                 <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85 lg:text-xl">
-                    TMS therapy at our Brookline office, plus medication management and therapy by secure video. A Harvard-trained team that treats you with dignity, and most insurance accepted.
+                    In-person TMS therapy in Brookline, MA, and personalized medication management and therapy online. Led by a Harvard-trained psychiatrist, our clinical team combines evidence-based treatment with compassionate, individualized care.
                 </p>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
                     <a href="#get-started" class="btn-cta px-7 py-4 text-base">
@@ -145,12 +147,12 @@ require __DIR__ . '/includes/header.php';
     <section class="relative z-10 -mt-10 px-5 sm:px-8" aria-label="Why patients choose us">
         <ul class="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-4 rounded-2xl bg-white px-6 py-5 shadow-soft ring-1 ring-mist lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-mist lg:px-2">
             <?php foreach ([
-                ['shield',   'FDA-cleared TMS'],
-                ['card',     'Most insurance accepted'],
-                ['video',    'In person & telehealth'],
-                ['calendar', 'Many seen within 5 days'],
+                ['shield',   'FDA-Cleared TMS'],
+                ['card',     'Most Major Insurance Plans Accepted'],
+                ['video',    'In-Person & Telehealth Care'],
+                ['academic', 'Harvard-Trained Leadership'],
             ] as [$ic, $t]): ?>
-            <li class="flex items-center gap-2.5 text-[14px] font-semibold leading-snug text-brand-950 sm:text-[15px] lg:justify-center lg:whitespace-nowrap lg:px-4"><?= icon($ic, 'h-5 w-5 shrink-0 text-brand-600') ?><?= e($t) ?></li>
+            <li class="flex items-center gap-2.5 text-[14px] font-semibold leading-snug text-brand-950 sm:text-[15px] lg:justify-center lg:px-4"><?= icon($ic, 'h-5 w-5 shrink-0 text-brand-600') ?><?= e($t) ?></li>
             <?php endforeach; ?>
         </ul>
     </section>
@@ -160,9 +162,10 @@ require __DIR__ . '/includes/header.php';
         <div class="container-page">
             <div class="flex items-center gap-5">
                 <span class="h-px flex-1 bg-gradient-to-r from-transparent to-mist" aria-hidden="true"></span>
-                <h2 id="credibility-title" class="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/65 sm:text-xs">Published in, trained at &amp; affiliated with</h2>
+                <h2 id="credibility-title" class="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/65 sm:text-xs">Academic Credentials &amp; Professional Affiliations</h2>
                 <span class="h-px flex-1 bg-gradient-to-l from-transparent to-mist" aria-hidden="true"></span>
             </div>
+            <p class="mt-3 text-center text-sm text-ink/65">Of our Founder &amp; Medical Director, Dr. Omar Haque, MD, PhD</p>
             <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-6 lg:grid-cols-5 lg:gap-0">
                 <?php $n = count($credibility); foreach ($credibility as $i => $c):
                     $cls = 'sm:col-span-2 lg:col-span-1';
@@ -189,11 +192,11 @@ require __DIR__ . '/includes/header.php';
             <div class="mx-auto max-w-2xl text-center">
                 <p class="eyebrow">Our services</p>
                 <h2 id="services-title" class="section-title mt-4">Three ways <span class="font-light text-brand-800">we can help</span></h2>
-                <p class="mt-4 text-lg text-ink/75">In-person TMS in Brookline, and psychiatry and therapy online from home, all with the same expert team.</p>
+                <p class="mt-4 text-lg text-ink/75">Explore in-person TMS therapy in Brookline, MA, and online psychiatric medication management and counseling, all through one dedicated clinical team.</p>
             </div>
 
             <div class="mt-10" data-svc>
-                <div class="mx-auto grid max-w-2xl grid-cols-3 gap-1 rounded-full bg-white p-1.5 shadow-card ring-1 ring-mist" role="tablist" aria-label="Our services">
+                <div class="mx-auto grid max-w-3xl grid-cols-3 gap-1 rounded-full bg-white p-1.5 shadow-card ring-1 ring-mist" role="tablist" aria-label="Our services">
                     <?php $i = 0; foreach ($services as $key => $s): ?>
                     <button type="button" role="tab" id="svc-tab-<?= e($key) ?>" aria-controls="svc-panel-<?= e($key) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" tabindex="<?= $i === 0 ? '0' : '-1' ?>" data-svc-tab="<?= e($key) ?>"
                             class="flex items-center justify-center gap-2 rounded-full px-2 py-2.5 text-[13px] font-semibold leading-tight text-ink/75 transition hover:text-brand-800 aria-selected:bg-brand-600 aria-selected:text-white aria-selected:shadow-cta sm:px-4 sm:text-sm">
@@ -218,7 +221,7 @@ require __DIR__ . '/includes/header.php';
                         </div>
                         <div class="mt-8 flex flex-wrap items-center gap-3">
                             <a href="#get-started" data-service="<?= e($key) ?>" class="btn-cta px-6 py-3.5 text-[15px]"><?= e($s['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?></a>
-                            <a href="<?= e($s['url']) ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn More<span class="sr-only"> about <?= e($s['name']) ?></span></a>
+                            <a href="<?= $key === 'tms' ? '#how-tms-works' : '#faq' ?>" class="btn-secondary px-6 py-3.5 text-[15px]">Learn More<span class="sr-only"> about <?= e($s['name']) ?></span></a>
                         </div>
                     </div>
                     <img src="<?= e($imgLg) ?>" srcset="<?= e($s['image']) ?> 800w, <?= e($imgLg) ?> 1400w" sizes="(min-width: 1024px) 620px, 100vw"
@@ -231,16 +234,18 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <!-- ============ CONDITIONS ============ -->
-    <section class="py-14 lg:py-20" aria-labelledby="conditions-title">
+    <section id="conditions" class="scroll-mt-32 py-14 lg:py-20" aria-labelledby="conditions-title">
         <div class="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-4">
                 <p class="eyebrow">Conditions we treat</p>
-                <h2 id="conditions-title" class="section-title mt-4">Expert care for depression, <span class="font-light text-brand-800">anxiety and more</span></h2>
-                <a href="/mental-health-conditions/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">All Conditions <?= icon('arrow', 'h-4 w-4') ?></a>
+                <h2 id="conditions-title" class="section-title mt-4">Personalized care for depression, <span class="font-light text-brand-800">anxiety, and more.</span></h2>
+                <p class="mt-4 leading-relaxed text-ink/75">Our clinical team provides personalized treatment recommendations based on your symptoms, medical history, and individual needs.</p>
+                <a href="#get-started" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Find the Right Care for Me <?= icon('arrow', 'h-4 w-4') ?></a>
             </div>
             <ul class="flex flex-wrap gap-3 lg:col-span-8">
-                <?php foreach ($conditions as $label => $url): ?>
-                <li><a href="<?= e($url) ?>" class="group inline-flex items-center gap-2.5 rounded-full border border-brand-100 bg-white py-2 pl-2 pr-5 text-[15px] font-medium text-brand-950 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-card"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white"><?= condition_icon($label, 'h-8 w-8') ?></span><?= e($label) ?><span class="text-brand-500 transition group-hover:translate-x-0.5"><?= icon('arrow', 'h-4 w-4') ?></span></a></li>
+                <?php foreach (array_diff_key($conditions, array_flip($conditions_unconfirmed)) as $label => $url): ?>
+                <?php /* Plain pills until the condition pages exist; restore the links to $url then. */ ?>
+                <li class="inline-flex items-center gap-2.5 rounded-full border border-brand-100 bg-white py-2 pl-2 pr-5 text-[15px] font-medium text-brand-950 shadow-sm"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600"><?= condition_icon($label, 'h-8 w-8') ?></span><?= e($label) ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
@@ -256,35 +261,36 @@ require __DIR__ . '/includes/header.php';
                 <p class="eyebrow">You’re not out of options</p>
                 <h2 id="empathy-title" class="section-title mt-4">Tried medication after medication? <span class="font-light text-brand-800">We understand.</span></h2>
                 <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">
-                    Living with depression for years is exhausting, and it’s natural to feel skeptical about trying something new. TMS works differently from medication, and many patients find relief even after other treatments have fallen short.
+                    Living with depression can be exhausting, especially when previous treatments have not provided the relief you hoped for. TMS works differently from medication and may offer another treatment option for individuals experiencing persistent depression.
                 </p>
-                <p class="mt-8 text-sm font-semibold text-brand-950">TMS may be right for you if:</p>
+                <p class="mt-8 text-sm font-semibold text-brand-950">TMS may be an option for you if:</p>
                 <ul class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     <?php foreach ([
-                        'You’ve been diagnosed with depression',
-                        'Antidepressants haven’t given you enough relief',
-                        'Medication side effects have been hard to tolerate',
-                        'You want a treatment without sedation or downtime',
+                        'You have been diagnosed with depression.',
+                        'Antidepressants have not provided sufficient relief.',
+                        'Medication side effects have been difficult to tolerate.',
+                        'You are interested in exploring a non-invasive treatment option.',
                     ] as $item): ?>
                     <li class="flex items-start gap-3 text-[15px] leading-snug text-ink/80"><?= icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-brand-600') ?><?= e($item) ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="#get-started" data-service="tms" class="btn-cta mt-9 px-7 py-4 text-base">See If I’m a Candidate <?= icon('arrow', 'h-5 w-5') ?></a>
+                <p class="mt-5 text-sm text-ink/65">Eligibility for TMS is determined through a clinical evaluation.</p>
+                <a href="#get-started" data-service="tms" class="btn-cta mt-8 px-7 py-4 text-base">See If I’m a Candidate <?= icon('arrow', 'h-5 w-5') ?></a>
             </div>
         </div>
     </section>
 
     <!-- ============ HOW TMS WORKS (light 4-step timeline + clinical research bar) ============ -->
-    <section class="bg-brand-50/60 py-14 lg:py-20" aria-labelledby="how-title">
+    <section id="how-tms-works" class="scroll-mt-32 bg-brand-50/60 py-14 lg:py-20" aria-labelledby="how-title">
         <div class="container-page">
             <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div class="lg:col-span-7">
                     <p class="eyebrow">How TMS works</p>
-                    <h2 id="how-title" class="section-title mt-4">Gentle, focused, <span class="font-light text-brand-800">and built around your day</span></h2>
+                    <h2 id="how-title" class="section-title mt-4">TMS therapy that fits <span class="font-light text-brand-800">into your daily life.</span></h2>
                     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">
-                        TMS uses magnetic pulses to stimulate the areas of the brain that regulate mood. You stay awake and comfortable, and you can drive yourself home after each session.
+                        TMS uses magnetic pulses to stimulate areas of the brain involved in mood regulation. Treatment does not require anesthesia or sedation, and most patients can return to their usual activities after each session.
                     </p>
-                    <a href="/tms-therapy-brookline-ma/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Read the Complete Guide to TMS Therapy <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="#faq" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Read Common Questions About TMS <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
                 <div class="reveal lg:col-span-5">
                     <div class="overflow-hidden rounded-[1.75rem] bg-white p-2 shadow-soft ring-1 ring-mist">
@@ -297,10 +303,10 @@ require __DIR__ . '/includes/header.php';
                 <div class="pointer-events-none absolute inset-x-12 top-11 hidden h-px bg-gradient-to-r from-brand-200 via-brand-300 to-brand-200 lg:block" aria-hidden="true"></div>
                 <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     <?php foreach ([
-                        ['clipboard', 'Consultation',       'Meet with our clinical team to review your history and confirm TMS is a good fit.'],
-                        ['shield',    'Insurance handled',  'We verify your benefits and manage prior authorization for you.'],
-                        ['calendar',  'Treatment sessions', 'About 36 sessions over roughly 7 weeks, 20–30 minutes each, five days a week.'],
-                        ['heart',     'Ongoing support',    'We track your progress and plan follow-up care together.'],
+                        ['clipboard', 'Initial Consultation',   'Complete our online intake form to begin the process and discuss whether TMS may be appropriate for you.'],
+                        ['shield',    'Insurance Verification', 'Our team verifies your benefits and assists with any required prior authorization.'],
+                        ['calendar',  'Treatment Sessions',     'Your clinical team develops a treatment schedule based on your individual needs and recommended TMS protocol.'],
+                        ['heart',     'Ongoing Support',        'We monitor your progress throughout treatment and discuss appropriate follow-up care.'],
                     ] as $n => [$ic, $t, $d]): ?>
                     <li class="reveal relative flex flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-mist transition duration-300 hover:-translate-y-0.5 hover:shadow-soft hover:ring-brand-200">
                         <div class="flex items-center justify-between">
@@ -341,29 +347,31 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <!-- ============ LEADERSHIP & TEAM ============ -->
-    <section class="py-14 lg:py-20" aria-labelledby="team-title">
+    <section id="team" class="scroll-mt-32 py-14 lg:py-20" aria-labelledby="team-title">
         <div class="container-page">
             <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
                 <div class="reveal lg:col-span-6">
-                    <img src="/assets/images/team/omar-haque-md.webp" alt="Omar Haque, MD, founder and medical director of Dignity Brain Health" width="586" height="488" loading="lazy" decoding="async" class="w-full rounded-[2rem] object-cover">
+                    <img src="/assets/images/team/omar-haque-md.webp" alt="Dr. Omar Haque, MD, PhD, Founder and Medical Director of Dignity Brain Health" width="586" height="488" loading="lazy" decoding="async" class="w-full rounded-[2rem] object-cover">
                 </div>
                 <div class="lg:col-span-6">
                     <p class="eyebrow">Meet our leadership</p>
                     <h2 id="team-title" class="section-title mt-4">Academic expertise. <span class="font-light text-brand-800">Personal care.</span></h2>
                     <p class="mt-6 text-lg leading-relaxed text-ink/75">
-                        Dignity Brain Health was founded in <?= e($site['founded']) ?> by <strong class="font-semibold text-ink">Omar Haque, MD</strong>, a Harvard Medical School–trained psychiatrist and physician-scientist.
+                        Founded in <?= e($site['founded']) ?> by <strong class="font-semibold text-ink">Dr. Omar Haque, MD, PhD</strong>, a Harvard-trained psychiatrist and physician-scientist, Dignity Brain Health brings academic expertise and compassionate, personalized care together.
                     </p>
                     <p class="mt-4 text-lg leading-relaxed text-ink/75">
-                        His work has appeared in <em>The New England Journal of Medicine</em>, <em>The American Journal of Psychiatry</em> and <em>The Lancet Psychiatry</em>, and he leads a team of board-certified and licensed clinicians.
+                        As <strong class="font-semibold text-ink">Founder and Medical Director</strong>, he provides clinical leadership and supports a multidisciplinary team of psychiatric providers and licensed clinicians dedicated to evidence-based mental health care.
                     </p>
-                    <a href="/about/" class="btn-secondary mt-8 px-6 py-3 text-sm">About Our Practice <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="/contact-us/" class="btn-secondary mt-8 px-6 py-3 text-sm">Contact Our Team <?= icon('arrow', 'h-4 w-4') ?></a>
                 </div>
             </div>
 
             <div class="mt-14 border-t border-mist pt-10">
                 <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-                    <h3 class="font-display text-2xl font-semibold text-brand-950">Our clinical team</h3>
-                    <a href="/our-team/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Meet the Full Team <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <div class="max-w-2xl">
+                        <h3 class="font-display text-2xl font-semibold text-brand-950">Our clinical team</h3>
+                        <p class="mt-2 leading-relaxed text-ink/75">Meet the dedicated psychiatric providers and licensed clinicians who bring expertise, compassion, and individualized attention to your care.</p>
+                    </div>
                 </div>
                 <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-8">
                     <?php foreach ($team as [$name, $cred, $slug]): ?>
@@ -381,11 +389,11 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <!-- ============ REVIEWS (slider) ============ -->
-    <section class="overflow-hidden bg-brand-50/70 py-14 lg:py-20" aria-labelledby="reviews-title">
+    <section id="reviews" class="scroll-mt-32 overflow-hidden bg-brand-50/70 py-14 lg:py-20" aria-labelledby="reviews-title">
         <div class="container-page">
             <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                 <div class="max-w-2xl">
-                    <p class="eyebrow">Patient stories</p>
+                    <p class="eyebrow">Trusted by patients and referring providers</p>
                     <h2 id="reviews-title" class="section-title mt-4">From discouraged <span class="font-light text-brand-800">to hopeful</span></h2>
                 </div>
                 <div class="flex items-center gap-3">
@@ -417,17 +425,17 @@ require __DIR__ . '/includes/header.php';
                 </div>
                 <div class="slider-dots mt-2 flex justify-center" aria-label="Choose review"></div>
             </div>
-            <p class="mt-6 text-center text-xs text-ink/65">Individual experiences; results vary. <a href="/reviews/" class="font-semibold text-brand-800 underline underline-offset-2">Read More Patient Reviews</a></p>
+            <p class="mt-6 text-center text-sm text-ink/80">Individual experiences; results vary. <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="font-semibold text-brand-800 underline underline-offset-2">Read More Reviews on Google</a></p>
         </div>
     </section>
 
     <!-- ============ INSURANCE ============ -->
-    <section class="py-14 lg:py-20" aria-labelledby="insurance-title">
+    <section id="insurance" class="scroll-mt-32 py-14 lg:py-20" aria-labelledby="insurance-title">
         <div class="container-page">
             <div class="mx-auto max-w-2xl text-center">
-                <p class="eyebrow">Affordable care</p>
+                <p class="eyebrow">Mental health care covered by insurance</p>
                 <h2 id="insurance-title" class="section-title mt-4">In network with most <span class="font-light text-brand-800">major insurance plans</span></h2>
-                <p class="mt-4 text-lg text-ink/75">We verify your benefits before treatment, so you know what to expect.</p>
+                <p class="mt-4 text-lg text-ink/75">We work with most major insurance plans and verify your benefits before treatment to help you understand your coverage and next steps.</p>
             </div>
             <ul class="mx-auto mt-10 grid max-w-5xl grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-3 md:grid-cols-5">
                 <?php foreach ($insurers as [$name, $slug, $w, $h]): ?>
@@ -436,7 +444,10 @@ require __DIR__ . '/includes/header.php';
                 </li>
                 <?php endforeach; ?>
             </ul>
-            <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/75"><strong class="font-semibold text-ink">Medicare and MassHealth are accepted for TMS therapy</strong>, not for medication management or therapy. <a href="/insurance/" class="font-semibold text-brand-800 underline underline-offset-2">Check My Coverage</a></p>
+            <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/75"><strong class="font-semibold text-ink">Medicare and MassHealth are accepted for TMS therapy</strong>, not for medication management or therapy.</p>
+            <div class="mt-7 flex justify-center">
+                <a href="#get-started" data-service="tms" class="btn-cta px-7 py-4 text-base">Check My Coverage <?= icon('arrow', 'h-5 w-5') ?></a>
+            </div>
         </div>
     </section>
 
@@ -481,12 +492,12 @@ require __DIR__ . '/includes/header.php';
         ],
     ];
     ?>
-    <section class="bg-brand-50/60 py-14 lg:py-20" aria-labelledby="location-title">
+    <section id="location" class="scroll-mt-32 bg-brand-50/60 py-14 lg:py-20" aria-labelledby="location-title">
         <div class="container-page grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
             <div class="lg:col-span-5">
                 <p class="eyebrow">Visit our office</p>
                 <h2 id="location-title" class="section-title mt-4">TMS therapy in Brookline, <span class="font-light text-brand-800">near Boston</span></h2>
-                <p class="mt-4 leading-relaxed text-ink/75">A calm, light-filled space at 1101 Beacon Street, with a private TMS suite and a quiet waiting room.</p>
+                <p class="mt-4 leading-relaxed text-ink/75">Our Brookline office offers a comfortable, welcoming environment with a private TMS treatment suite and a quiet waiting area.</p>
 
                 <dl class="mt-7 divide-y divide-mist rounded-2xl bg-white shadow-card ring-1 ring-mist">
                     <div class="flex items-start gap-4 p-4">
@@ -497,15 +508,12 @@ require __DIR__ . '/includes/header.php';
                         <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon('clock', 'h-5 w-5') ?><span class="sr-only">Hours</span></dt>
                         <dd class="text-[15px] text-ink/90"><?= e($site['hours']) ?></dd>
                     </div>
-                    <div class="flex items-center gap-4 p-4">
-                        <dt class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><?= icon('phone', 'h-5 w-5') ?><span class="sr-only">Phone</span></dt>
-                        <dd class="text-[15px]"><a href="tel:<?= e($site['phone_e164']) ?>" class="font-semibold text-brand-950 hover:text-brand-700"><?= e($site['phone']) ?></a></dd>
-                    </div>
                 </dl>
+                <p class="mt-3 px-1 text-sm text-ink/65">Questions? Call <a href="tel:<?= e($site['phone_e164']) ?>" class="underline underline-offset-2 hover:text-brand-800"><?= e($site['phone']) ?></a></p>
 
                 <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-cta px-6 py-3.5 text-[15px]">Get Directions <?= icon('arrow', 'h-4 w-4') ?></a>
-                    <a href="#get-started" data-service="tms" class="btn-secondary px-6 py-3.5 text-[15px]">Book a Visit</a>
+                    <a href="#get-started" data-service="tms" class="btn-cta px-6 py-3.5 text-[15px]">Get Started With TMS <?= icon('arrow', 'h-4 w-4') ?></a>
+                    <a href="<?= e($site['map_url']) ?>" target="_blank" rel="noopener" class="btn-secondary px-6 py-3.5 text-[15px]">Get Directions</a>
                 </div>
             </div>
 
@@ -558,13 +566,15 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="py-14 lg:py-20" aria-labelledby="faq-title">
+    <section id="faq" class="scroll-mt-32 py-14 lg:py-20" aria-labelledby="faq-title">
         <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:sticky lg:top-36 lg:col-span-4 lg:self-start">
                 <p class="eyebrow">FAQ</p>
                 <h2 id="faq-title" class="section-title mt-4">Questions, <span class="font-light text-brand-800">answered</span></h2>
-                <p class="mt-4 text-ink/75">Can’t find what you’re looking for? Call us at <a href="tel:<?= e($site['phone_e164']) ?>" class="font-semibold text-brand-800 underline underline-offset-2"><?= e($site['phone']) ?></a>.</p>
-                <a href="/faqs/" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">See All FAQs <?= icon('arrow', 'h-4 w-4') ?></a>
+                <p class="mt-4 text-ink/75">Can’t find what you’re looking for? Our team is here to help.</p>
+                <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                    <a href="/contact-us/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">Contact Our Team <?= icon('arrow', 'h-4 w-4') ?></a>
+                </div>
             </div>
             <div class="divide-y divide-mist rounded-3xl border border-mist bg-white lg:col-span-8">
                 <?php foreach ($faqs as $i => $f): ?>
@@ -599,36 +609,14 @@ require __DIR__ . '/includes/header.php';
                             <p class="text-[13px] font-medium leading-snug text-ink/75">Caring clinicians, <span class="text-brand-800">ready when you are</span></p>
                         </div>
                         <h2 id="start-title" class="mt-5 font-display text-3xl font-semibold leading-tight text-brand-950 sm:text-4xl">Feeling better <span class="font-light text-brand-800">can start today</span></h2>
-                        <p class="mt-3 max-w-xl text-ink/75">Complete a short form. We verify your insurance and schedule your first visit. Many patients are seen within 5 business days.</p>
+                        <p class="mt-3 max-w-xl text-ink/75">Choose the service you’re interested in and complete our online intake form. Our team will review your information, verify your insurance coverage, and guide you through the next steps.</p>
                         <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/75">
-                            <a href="tel:<?= e($site['phone_e164']) ?>" class="inline-flex items-center gap-2 font-semibold text-brand-950 hover:text-brand-800"><?= icon('phone', 'h-4 w-4 text-brand-600') ?> <?= e($site['phone']) ?></a>
                             <span class="inline-flex items-center gap-2"><?= icon('shield', 'h-4 w-4 text-brand-600') ?> Most major insurance accepted</span>
                         </div>
                     </div>
 
                     <div class="lg:col-span-5">
-                        <?php if (hubspot_ready($hubspot, 'tms') || hubspot_ready($hubspot, 'medication') || hubspot_ready($hubspot, 'therapy')): ?>
-                        <div class="flex flex-wrap gap-1.5 rounded-full bg-white p-1.5 shadow-card ring-1 ring-mist" role="tablist" aria-label="Choose a service">
-                            <?php $first = true; foreach ($services as $key => $s): ?>
-                            <button type="button" role="tab" id="tab-<?= e($key) ?>" aria-controls="panel-<?= e($key) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>" data-tab="<?= e($key) ?>"
-                                    class="service-tab flex-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-ink/75 transition aria-selected:bg-brand-600 aria-selected:text-white"><?= e($s['short']) ?></button>
-                            <?php $first = false; endforeach; ?>
-                        </div>
-                        <?php $first = true; foreach ($services as $key => $s): ?>
-                        <div id="panel-<?= e($key) ?>" role="tabpanel" aria-labelledby="tab-<?= e($key) ?>" class="service-panel mt-4 rounded-[1.5rem] bg-white p-6 shadow-soft ring-1 ring-mist<?= $first ? '' : ' js-hidden' ?>" data-panel="<?= e($key) ?>">
-                            <div class="hs-form min-h-[420px]" id="hs-form-<?= e($key) ?>" data-form-id="<?= e($hubspot['forms'][$key]) ?>"><p class="text-sm text-ink/65">Loading secure form…</p></div>
-                        </div>
-                        <?php $first = false; endforeach; ?>
-                        <?php else: ?>
-                        <div class="flex flex-col gap-3">
-                            <?php foreach ($services as $key => $s): ?>
-                            <a href="<?= e($s['intake']) ?>" class="<?= $key === 'tms' ? 'btn-cta py-4' : 'btn-secondary bg-white py-3.5' ?> w-full justify-between px-6 text-[15px]">
-                                <span class="text-left"><?= e($key === 'tms' ? 'Start TMS Intake' : ucwords($s['short'])) ?><span class="block text-xs font-medium <?= $key === 'tms' ? 'text-white/80' : 'text-ink/65' ?>"><?= e($s['mode']) ?> · <?= e($s['where']) ?></span></span>
-                                <?= icon('arrow', 'h-5 w-5 shrink-0') ?>
-                            </a>
-                            <?php endforeach; ?>
-                        </div>
-                        <?php endif; ?>
+                        <?php require __DIR__ . '/includes/hubspot-forms.php'; ?>
                     </div>
                 </div>
             </div>

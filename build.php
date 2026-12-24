@@ -29,6 +29,7 @@ $pages = [
     'hipaa-policy/index.php'          => 'hipaa-policy/index.html',
     'terms-of-service/index.php'      => 'terms-of-service/index.html',
     'acceptable-use-policy/index.php' => 'acceptable-use-policy/index.html',
+    'contact-us/index.php'            => 'contact-us/index.html',
 ];
 
 // Files and folders copied as they are.

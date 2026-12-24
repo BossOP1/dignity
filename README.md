@@ -61,7 +61,7 @@ Every visitor should come away believing:
 
 ### Client direction (Dec 16, 2026)
 - **CTA text uses Title Case**: main words capitalized, short words (a, an, the, and, for, to, of, in, on) lowercase unless first ("Get Started", "Check If TMS Is Right for Me", "Check My Coverage"). Applies to buttons and arrow links, not to running text.
-- **Sticky top banner** that follows the visitor while scrolling: announcement bar (accepting new patients · phone) + navigation with an always-visible **Get started** button.
+- **Sticky top banner** that follows the visitor while scrolling: announcement bar (Accepting New Patients | In-Person & Online Care | Most Major Insurance Plans Accepted; no phone, per kick-off: steer patients to the intake forms) + navigation with an always-visible **Get started** button.
 - **More vibrant CTAs** than cambridgepsych.org: electric-violet gradient (`#6F00FF → #9A40FF`) with a glow shadow.
 - **Media mentions / logos strip on the homepage** for social trust, directly under the hero.
 - **Transparent navbar over the hero** (homepage): white logo and links on the photo, turning solid white on scroll or when the mobile menu opens. Enable it per page with `'transparent_header' => true` in `$page`; other pages keep the solid sticky header.
@@ -111,7 +111,7 @@ Every visitor should come away believing:
 - **PHP 8** pages + shared partials. No React or any JS framework.
 - **Tailwind CSS v3**, compiled once to a static `dist/styles.css` (≈33 KB minified, ≈6 KB gzipped). Node is only needed on a developer machine to rebuild CSS. The server only needs PHP.
 - ~6 KB of vanilla JS (`assets/js/main.js`): sticky-header shadow, mobile menu, service tabs, review slider (scroll-snap, arrows, dots, autoplay that pauses on hover/focus/touch and is off for reduced motion), lazy HubSpot loading, subtle fade-in.
-- **HubSpot**: three forms (TMS / medication management / therapy). Add the portal ID + form IDs in `includes/config.php`. Until then each tab links to the existing intake page. The HubSpot script loads only when the form section nears the viewport.
+- **HubSpot**: three forms (TMS / medication management / therapy), portal `50091552`, IDs in `includes/config.php`, embedded with HubSpot's current embed (`hs-form-frame`, `js.hsforms.net/forms/embed/<portal>.js`). The script loads only when a form block nears the viewport.
 - Images: WebP, explicit `width`/`height`, lazy below the fold, `fetchpriority="high"` on the hero.
 
 ```
@@ -177,9 +177,9 @@ Performance **98** · Accessibility **100** · Best Practices **100** · SEO **1
 
 Kept deliberately lean (12 blocks). Client feedback (Dec 2026): the page felt cluttered, so repeated sections were cut and decoration was removed: no floating chips, offset color blocks or background patterns. Each section uses one card style.
 
-1. **Top bar + transparent header**: accepting new patients, phone, nav, **Get started**.
+1. **Top bar + transparent header**: announcement bar (no phone), nav incl. a **Locations** dropdown (Brookline office vs. telehealth states), **Get started**. The full nav shows from `xl` (1280px); below that the menu button is used.
 2. **Hero**: Boston skyline photo, TMS-led H1, two CTAs.
-3. **Trust bar**: one slim row: FDA-cleared TMS · Most insurance accepted · In person & telehealth · Many seen within 5 days.
+3. **Trust bar**: one slim row: FDA-Cleared TMS · Most Major Insurance Plans Accepted · In-Person & Telehealth Care · Harvard-Trained Leadership.
 4. **Credentials strip**: Published in (NEJM, AJP, Lancet Psychiatry) · Trained at Harvard Medical School · Member of Clinical TMS Society. Swap in media logos when the client supplies them.
 5. **Services**: three photo cards, each with mode + states and one CTA (the whole card links to the service page).
 6. **"You're not out of options"**: photo + short copy + TMS candidacy checklist.
@@ -196,6 +196,10 @@ Kept deliberately lean (12 blocks). Client feedback (Dec 2026): the page felt cl
 Removed on purpose: the separate "Three simple steps" section (it repeated How TMS works and the closing CTA) and the standalone "Backed by research" section (merged into How TMS works).
 
 ---
+
+### Contact page (`/contact-us/`)
+
+`contact-us/index.php`: office details plus the **HubSpot intake forms**, the same three forms the live site embeds on its intake pages (portal `50091552`, IDs in `includes/config.php`). The tabbed form block lives in `includes/hubspot-forms.php` and is shared with the homepage "Get started" section. The live site's contact form is a WordPress (Elementor) form, not HubSpot; if the client wants a general "Reach Out" form in HubSpot, create it there and add it as a fourth form.
 
 ### Legal pages
 

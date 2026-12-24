@@ -39,24 +39,25 @@ $site = [
 ];
 
 /**
- * HubSpot forms. Paste the portal ID and the three form IDs here.
- * While they are empty, each "Get started" panel links to the matching intake page on the
- * current site, so no patient data is collected by an unconfigured form.
+ * HubSpot forms (portal + the three intake form IDs, taken from the live site's intake pages).
+ * If an ID is emptied, its panel falls back to a link to the matching intake page.
  */
 $hubspot = [
     'region'    => 'na1',
-    'portal_id' => '',
+    'portal_id' => '50091552',
+    // Same forms the live site embeds on /tms-intake-form/, /psych-med-management-intake-form/ and /therapy-intake-form/.
     'forms'     => [
-        'tms'        => '',
-        'medication' => '',
-        'therapy'    => '',
+        'tms'        => '134e19b7-78e8-4310-827e-1429d63c76c5',
+        'medication' => '6f942ba1-d653-4ebf-999d-a5b829bb0fc5',
+        'therapy'    => '7ef28822-603b-44f1-afc9-2d293ab20d8f',
     ],
 ];
 
 $services = [
     'tms' => [
-        'name'     => 'TMS therapy for depression',
-        'short'    => 'TMS therapy',
+        'home'     => '/#service-tms',   // homepage link until the service page exists
+        'name'     => 'TMS Therapy for Depression',
+        'short'    => 'TMS Therapy',
         'url'      => '/tms-therapy-brookline-ma/',
         'intake'   => '/tms-intake-form/',
         'mode'     => 'In person',
@@ -65,13 +66,14 @@ $services = [
         'image'    => '/assets/images/tms-therapy-room-magstim.webp',
         'image_lg' => '/assets/images/tms-therapy-room-magstim-1000.webp',
         'alt'      => 'TMS treatment room with a Magstim system and blue treatment chair at Dignity Brain Health in Brookline, MA',
-        'summary'  => 'An FDA-cleared, non-drug treatment for depression when antidepressants haven’t been enough. No sedation, no downtime.',
-        'cta'      => 'Check If TMS Is Right for Me',
+        'summary'  => 'An FDA-cleared, non-invasive treatment for depression that may help when antidepressants have not provided sufficient relief. TMS does not require sedation, and most patients can resume their daily activities after treatment.',
+        'cta'      => 'Request a Free TMS Consultation',
         'form_cta' => 'Start TMS Intake',
     ],
     'medication' => [
-        'name'     => 'Psychiatric medication management',
-        'short'    => 'Medication management',
+        'home'     => '/#service-medication',   // homepage link until the service page exists
+        'name'     => 'Psychiatric Medication Management',
+        'short'    => 'Medication Management',
         'url'      => '/psychiatric-medication-management/',
         'intake'   => '/psych-med-management-intake-form/',
         'mode'     => 'Telehealth',
@@ -80,13 +82,14 @@ $services = [
         'image'    => '/assets/images/telehealth-medication-management.webp',
         'image_lg' => '/assets/images/telehealth-medication-management-1400.webp',
         'alt'      => 'Dignity Brain Health clinician at a desk ready for a telehealth psychiatry appointment',
-        'summary'  => 'Thoughtful evaluation and ongoing medication care from experienced psychiatric clinicians, by secure video.',
-        'cta'      => 'Book a Medication Visit',
+        'summary'  => 'Personalized psychiatric evaluations and ongoing medication management through secure telehealth appointments. Our experienced clinicians offer 30-minute follow-up appointments to provide attentive, individualized care.',
+        'cta'      => 'Get Started With Medication Management',
         'form_cta' => 'Start Medication Management Intake',
     ],
     'therapy' => [
-        'name'     => 'Therapy & counseling',
-        'short'    => 'Therapy',
+        'home'     => '/#service-therapy',   // homepage link until the service page exists
+        'name'     => 'Therapy & Counseling',
+        'short'    => 'Therapy & Counseling',
         'url'      => '/online-therapy/',
         'intake'   => '/therapy-intake-form/',
         'mode'     => 'Telehealth',
@@ -95,8 +98,8 @@ $services = [
         'image'    => '/assets/images/therapy-counseling-office.webp',
         'image_lg' => '/assets/images/therapy-counseling-office-1400.webp',
         'alt'      => 'Calm, sunlit therapy office with a sofa and botanical artwork',
-        'summary'  => 'Evidence-based talk therapy for anxiety, depression, stress and life transitions, from the comfort of home.',
-        'cta'      => 'Find a Therapist',
+        'summary'  => 'Personalized, evidence-based therapy to help you navigate anxiety, depression, stress, and life transitions, all from the comfort of your home through secure telehealth appointments.',
+        'cta'      => 'Get Started With Therapy',
         'form_cta' => 'Start Therapy Intake',
     ],
 ];
@@ -113,6 +116,12 @@ $conditions = [
     'Social anxiety'                 => '/social-anxiety-treatment/',
     'PMDD'                           => '/pmdd-treatment/',
 ];
+
+/**
+ * Conditions hidden from the homepage pills until the client confirms them (Ruttl review, Dec 2026).
+ * ADHD assessments are not to be promoted as a standalone service. Their pages stay in the nav for SEO.
+ */
+$conditions_unconfirmed = ['ADHD', 'PMDD'];
 
 $team = [
     ['Sherley Boisvert',      'MSN, PMHNP-BC', 'sherley-boisvert'],
@@ -202,9 +211,33 @@ $faqs = [
         'a' => 'TMS may be a good fit if you have been diagnosed with depression and antidepressants have not given you enough relief, or their side effects have been hard to tolerate. You do not need a prior diagnosis of treatment-resistant depression to request an evaluation. We also screen for metal implants and seizure risk.',
     ],
     [
+        'q' => 'How does online medication management work?',
+        'a' => 'Psychiatric medication management is provided through secure telehealth appointments. After completing the intake process, eligible patients can meet with a psychiatric provider to discuss their symptoms, treatment options, and ongoing care.',
+    ],
+    [
         'q' => 'Is TMS covered by insurance?',
         'a' => 'Many major insurance plans cover TMS for eligible patients with depression, including Medicare and MassHealth. Our team verifies your benefits and handles prior authorization before treatment begins.',
     ],
+    [
+        'q' => 'Which insurance plans do you accept?',
+        'a' => 'We are in network with most major commercial plans, including Blue Cross Blue Shield, Optum/UnitedHealthcare, Tufts Health Plan, Harvard Pilgrim, Cigna, Aetna, Humana, Anthem, Wellpoint and TRICARE. Medicare and MassHealth are accepted for TMS only, not for medication management or therapy.',
+    ],
+    [
+        'q' => 'Which states do you serve by telehealth?',
+        'a' => 'Psychiatric medication management is available by telehealth in Massachusetts, Florida, New Hampshire and New Jersey. Therapy and counseling are available by telehealth in Massachusetts, Texas and Florida. TMS is provided in person at our Brookline office.',
+    ],
+    [
+        'q' => 'How soon can I be seen?',
+        'a' => 'Appointment availability varies by service. Many new patients are seen within five business days of completing the intake process. Once your information has been reviewed, our team will guide you through the next steps.',
+    ],
+    [
+        'q' => 'How do I get started with treatment?',
+        'a' => 'Select the service you are interested in and complete the corresponding online intake form. Our team will review your information and guide you through the appropriate next steps.',
+    ],
+];
+
+/* Detailed TMS questions, moved off the homepage for the dedicated TMS service page. */
+$tms_faqs = [
     [
         'q' => 'How long does a course of TMS take?',
         'a' => 'A typical course is about 36 sessions over roughly seven weeks, usually five days a week. Each session lasts about 20 to 30 minutes, and most patients return to their normal activities right afterward.',
@@ -216,18 +249,6 @@ $faqs = [
     [
         'q' => 'Can I keep taking my antidepressants during TMS?',
         'a' => 'Many patients continue their medication during TMS. Your clinician will review your current medications with you and recommend what is right for your care.',
-    ],
-    [
-        'q' => 'Which states do you serve by telehealth?',
-        'a' => 'Psychiatric medication management is available by telehealth in Massachusetts, Florida, New Hampshire and New Jersey. Therapy and counseling are available by telehealth in Massachusetts, Texas and Florida. TMS is provided in person at our Brookline office.',
-    ],
-    [
-        'q' => 'Which insurance plans do you accept?',
-        'a' => 'We are in network with most major commercial plans, including Blue Cross Blue Shield, Optum/UnitedHealthcare, Tufts Health Plan, Harvard Pilgrim, Cigna, Aetna, Humana, Anthem, Wellpoint and TRICARE. Medicare and MassHealth are accepted for TMS only, not for medication management or therapy.',
-    ],
-    [
-        'q' => 'How soon can I be seen?',
-        'a' => 'Many new patients are seen within five business days of completing intake. Start by filling out our short online form and our intake team will contact you about next steps.',
     ],
 ];
 
